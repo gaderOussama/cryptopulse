@@ -1,0 +1,51 @@
+coin_id,symbol,name,category
+bitcoin,BTC,Bitcoin,Layer 1
+ethereum,ETH,Ethereum,Layer 1
+solana,SOL,Solana,Layer 1
+binancecoin,BNB,BNB,Exchange Token
+ripple,XRP,XRP,Payment
+cardano,ADA,Cardano,Layer 1
+dogecoin,DOGE,Dogecoin,Meme
+avalanche-2,AVAX,Avalanche,Layer 1
+polkadot,DOT,Polkadot,Layer 1
+chainlink,LINK,Chainlink,Oracle
+tron,TRX,TRON,Layer 1
+polygon,MATIC,Polygon,Layer 2
+shiba-inu,SHIB,Shiba Inu,Meme
+litecoin,LTC,Litecoin,Payment
+uniswap,UNI,Uniswap,DeFi
+cosmos,ATOM,Cosmos,Layer 1
+stellar,XLM,Stellar,Payment
+monero,XMR,Monero,Privacy
+ethereum-classic,ETC,Ethereum Classic,Layer 1
+filecoin,FIL,Filecoin,Storage
+internet-computer,ICP,Internet Computer,Layer 1
+hedera,HBAR,Hedera,Layer 1
+aptos,APT,Aptos,Layer 1
+arbitrum,ARB,Arbitrum,Layer 2
+near,NEAR,NEAR Protocol,Layer 1
+optimism,OP,Optimism,Layer 2
+injective-protocol,INJ,Injective,DeFi
+sei-network,SEI,Sei,Layer 1
+celestia,TIA,Celestia,Modular
+render-token,RNDR,Render,AI/Compute
+fetch-ai,FET,Fetch.ai,AI/Compute
+the-graph,GRT,The Graph,Infrastructure
+aave,AAVE,Aave,DeFi
+maker,MKR,Maker,DeFi
+lido-dao,LDO,Lido DAO,Liquid Staking
+rocket-pool,RPL,Rocket Pool,Liquid Staking
+ondo-finance,ONDO,Ondo Finance,RWA
+jupag,JUP,Jupiter,DeFi
+raydium,RAY,Raydium,DeFi
+bonk,BONK,Bonk,Meme
+pepe,PEPE,Pepe,Meme
+floki,FLOKI,Floki,Meme
+sui,SUI,Sui,Layer 1
+stacks,STX,Stacks,Layer 2
+vechain,VET,VeChain,Supply Chain
+fantom,FTM,Fantom,Layer 1
+theta-token,THETA,Theta Network,Video
+axie-infinity,AXS,Axie Infinity,Gaming
+decentraland,MANA,Decentraland,Metaverse
+the-sandbox,SAND,The Sandbox,Metaverse

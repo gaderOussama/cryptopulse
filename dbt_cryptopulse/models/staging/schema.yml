@@ -1,0 +1,66 @@
+version: 2
+
+sources:
+  - name: warehouse
+    schema: warehouse
+    description: "CryptoPulse analytical warehouse tables"
+    tables:
+      - name: dim_coins
+        description: "Coin dimension table with metadata"
+        columns:
+          - name: coin_id
+            description: "CoinGecko coin identifier"
+            tests:
+              - not_null
+              - unique
+          - name: symbol
+            tests:
+              - not_null
+          - name: name
+            tests:
+              - not_null
+
+      - name: fact_market_hourly
+        description: "Hourly market snapshots from CoinGecko"
+        columns:
+          - name: coin_id
+            tests:
+              - not_null
+          - name: timestamp
+            tests:
+              - not_null
+          - name: price_usd
+            tests:
+              - not_null
+
+      - name: fact_trades_1min
+        description: "1-minute OHLCV candles from Binance trades"
+        columns:
+          - name: pair
+            tests:
+              - not_null
+          - name: window_start
+            tests:
+              - not_null
+          - name: open_price
+            tests:
+              - not_null
+          - name: trade_count
+            tests:
+              - not_null
+
+      - name: fact_sentiment
+        description: "Aggregated sentiment scores per coin per window"
+        columns:
+          - name: coin_id
+            tests:
+              - not_null
+          - name: window_start
+            tests:
+              - not_null
+          - name: avg_sentiment
+            tests:
+              - not_null
+
+      - name: fact_volume_anomalies
+        description: "Detected volume spike anomalies"

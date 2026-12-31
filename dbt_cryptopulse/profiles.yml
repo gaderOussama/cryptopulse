@@ -1,0 +1,13 @@
+cryptopulse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'cryptopulse') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'changeme_postgres_password') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'cryptopulse') }}"
+      schema: warehouse
+      threads: 4
+      connect_timeout: 10

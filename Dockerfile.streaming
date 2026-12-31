@@ -1,0 +1,43 @@
+# =============================================================================
+# Dockerfile.streaming — Binance WS producer + Kafka stream processor
+# =============================================================================
+# Runs two processes:
+# 1. binance_producer.py: WebSocket -> Kafka raw.trades
+# 2. stream_processor.py: Kafka consumer -> 1-min OHLCV -> PostgreSQL
+#
+# Both processes are managed by a simple supervisor script.
+# =============================================================================
+
+FROM python:3.11-slim
+
+# Install system dependencies for confluent-kafka (librdkafka) and psycopg2
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        gcc \
+        libpq-dev \
+        librdkafka-dev \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install Python dependencies
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# Copy project source code
+COPY streaming/ /app/streaming/
+COPY storage/ /app/storage/
+COPY ingestion/ /app/ingestion/
+
+# Create __init__.py files if missing
+RUN touch /app/__init__.py
+
+# Health check endpoint (lightweight HTTP server on port 8001)
+EXPOSE 8001
+
+# Entry point: run both producer and processor
+COPY scripts/run_streaming.sh /app/run_streaming.sh
+RUN chmod +x /app/run_streaming.sh
+
+CMD ["/app/run_streaming.sh"]

@@ -1,0 +1,1128 @@
+% ============================================================
+%  CryptoPulse — Rapport Technique
+%  Pipeline Data Engineering End-to-End
+%  Auteur : Naim Benjedou
+%  Compatible Overleaf (pdfLaTeX)
+% ============================================================
+\documentclass[12pt, a4paper]{article}
+
+% ----- Encodage & Langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ----- Mise en page -----
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ----- Polices & Couleurs -----
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{primary}{HTML}{1E3A5F}      % Bleu foncé
+\definecolor{accent}{HTML}{F7931A}       % Orange Bitcoin
+\definecolor{success}{HTML}{16A34A}      % Vert
+\definecolor{danger}{HTML}{DC2626}       % Rouge
+\definecolor{muted}{HTML}{6B7280}        % Gris
+\definecolor{codebg}{HTML}{F3F4F6}       % Fond code
+
+% ----- Graphiques & Diagrammes -----
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, decorations.pathreplacing, backgrounds, fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ----- Images -----
+\usepackage{graphicx}
+\graphicspath{{images/}}
+
+% ----- Mathématiques -----
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ----- Tableaux -----
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+% ----- Code -----
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    framerule=0pt,
+    breaklines=true,
+    showstringspaces=false,
+    keywordstyle=\color{primary}\bfseries,
+    commentstyle=\color{muted}\itshape,
+    stringstyle=\color{success},
+}
+
+% ----- Liens & PDF -----
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    citecolor=primary,
+    pdftitle={CryptoPulse - Rapport Technique},
+    pdfauthor={Naim Benjedou},
+}
+
+% ----- Icônes & Symboles -----
+\usepackage{fontawesome5}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+% ----- En-têtes & Pieds de page -----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{muted}{\small CryptoPulse}}
+\fancyhead[R]{\textcolor{muted}{\small Naim Benjedou}}
+\fancyfoot[C]{\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ----- Titres personnalisés -----
+\usepackage{titlesec}
+\titleformat{\section}
+    {\normalfont\Large\bfseries\color{primary}}
+    {\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}
+    {\normalfont\large\bfseries\color{primary!80}}
+    {\thesubsection}{1em}{}
+
+% ----- Boîtes colorées -----
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\newtcolorbox{infobox}[1][]{
+    colback=primary!5,
+    colframe=primary,
+    fonttitle=\bfseries,
+    title=#1,
+    rounded corners,
+    boxrule=1pt,
+}
+\newtcolorbox{warningbox}[1][]{
+    colback=accent!10,
+    colframe=accent,
+    fonttitle=\bfseries,
+    title=#1,
+    rounded corners,
+    boxrule=1pt,
+}
+
+% ----- Autres -----
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+
+% ============================================================
+%                       DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+%                     PAGE DE TITRE
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    % Logo stylisé
+    \begin{tikzpicture}
+        \fill[primary] (0,0) circle (1.5cm);
+        \node[white, scale=2.5] at (0,0) {\faChartLine};
+    \end{tikzpicture}
+    
+    \vspace{1cm}
+    
+    {\Huge\bfseries\textcolor{primary}{CryptoPulse}\par}
+    \vspace{0.5cm}
+    {\Large\textcolor{accent}{Pipeline Data Engineering End-to-End}\par}
+    
+    \vspace{1.5cm}
+    
+    \begin{tikzpicture}
+        \draw[primary, line width=2pt] (0,0) -- (10,0);
+    \end{tikzpicture}
+    
+    \vspace{1.5cm}
+    
+    {\large\textbf{Rapport Technique}\par}
+    \vspace{0.3cm}
+    {\large Plateforme d'Intelligence de Marché Crypto en Temps Réel\par}
+    
+    \vspace{2cm}
+    
+    \begin{tabular}{rl}
+        \faUser & \textbf{Naim Benjedou} \\[0.3cm]
+        \faCalendar & Février 2026 \\[0.3cm]
+        \faGithub & \url{https://github.com/naimbenjedou/cryptopulse} \\[0.3cm]
+        \faGlobe & \url{https://cryptopulse.streamlit.app} \\
+    \end{tabular}
+    
+    \vfill
+    
+    \begin{tikzpicture}
+        \foreach \x in {0,1,2,3,4} {
+            \fill[accent!\the\numexpr40+\x*15\relax] (\x*0.8,0) circle (0.3cm);
+        }
+    \end{tikzpicture}
+    
+\end{titlepage}
+
+% ============================================================
+%                  TABLE DES MATIÈRES
+% ============================================================
+\setcounter{tocdepth}{2}
+\tableofcontents
+\newpage
+
+% ============================================================
+%                    RÉSUMÉ EXÉCUTIF
+% ============================================================
+\section{Résumé Exécutif}
+
+\textbf{CryptoPulse} est une plateforme d'intelligence de marché crypto qui combine l'ingestion batch et streaming pour fournir des analyses en temps réel. Le système répond à une question fondamentale : \textit{«~Que fait le marché en ce moment, pourquoi, et quels patterns émergent au fil du temps~?~»}
+
+\begin{infobox}[Points Clés]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{3 sources de données} : CoinGecko (batch), NewsAPI/Reddit (batch), Binance WebSocket (streaming)
+    \item \textbf{Architecture Lakehouse} : MinIO (Data Lake) + PostgreSQL (Warehouse)
+    \item \textbf{5 transformations métier} : OHLCV, Sentiment, Régime de marché, Corrélation, Anomalies
+    \item \textbf{Orchestration} : Apache Airflow avec 3 DAGs planifiés
+    \item \textbf{8+ tests} : unitaires, dbt, qualité des données
+\end{itemize}
+\end{infobox}
+
+% ============================================================
+%               CONTEXTE ET SOURCES DE DONNÉES
+% ============================================================
+\section{Contexte et Sources de Données}
+
+\subsection{Objectif du Projet}
+
+Le marché des cryptomonnaies est caractérisé par une volatilité extrême, un fonctionnement 24h/24 et 7j/7, et une forte corrélation avec le sentiment des médias sociaux et de la presse spécialisée. Ces caractéristiques en font un terrain idéal pour un pipeline Data Engineering complet : les données sont publiques, abondantes et multi-sources, le besoin de réactivité impose du streaming temps réel, et la diversité des analyses (prix, sentiment, anomalies) exige des transformations métier sophistiquées.
+
+CryptoPulse vise à :
+
+\begin{enumerate}[leftmargin=*]
+    \item Agréger les données de prix, volume et sentiment en temps réel depuis 4 sources distinctes
+    \item Détecter les anomalies de volume (spikes à $> 3\sigma$) pouvant signaler des mouvements majeurs
+    \item Classifier les régimes de marché (Bull, Bear, Volatile, Sideways) via des règles quantitatives
+    \item Corréler le sentiment médiatique avec les mouvements de prix sur 7 jours glissants
+    \item Restituer les résultats via un dashboard interactif et une API REST documentée
+\end{enumerate}
+
+\subsection{Sources de Données}
+
+Le pipeline intègre \textbf{4 sources de données} distinctes couvrant les dimensions prix, volume et sentiment :
+
+\begin{table}[H]
+\centering
+\caption{Sources de données du pipeline}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X c c}
+\toprule
+\textbf{Source} & \textbf{Données} & \textbf{Type} & \textbf{Fréquence} \\
+\midrule
+CoinGecko API & Prix, market cap, volume, ATH, supply pour le top 50 coins & Batch & Horaire \\
+NewsAPI & Articles d'actualité crypto (titre, contenu, source, date) & Batch & 6 heures \\
+Reddit (PRAW) & Posts des subreddits r/cryptocurrency, r/bitcoin, r/ethereum & Batch & 6 heures \\
+Binance WS & Trades en temps réel pour 10 paires (prix, quantité, maker flag) & Stream & Continu \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Volumes de Données}
+
+\begin{table}[H]
+\centering
+\caption{Volumes de données estimés par source}
+\rowcolors{2}{primary!5}{white}
+\begin{tabular}{l r l}
+\toprule
+\textbf{Source} & \textbf{Volume} & \textbf{Détail} \\
+\midrule
+CoinGecko & $\approx$ 50 records/heure & 1 appel API, 16 champs par coin \\
+NewsAPI & $\approx$ 20--50 articles/6h & Requête multi-mots-clés, 10 champs \\
+Reddit & $\approx$ 50--100 posts/6h & Hot + New de 3 subreddits \\
+Binance WebSocket & $\approx$ 1\,000+ trades/sec & 10 paires : btcusdt, ethusdt, solusdt, etc. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Coins et Paires Suivis}
+
+Les \textbf{10 coins principaux} (configurable via variable d'environnement \texttt{TRACKED\_COINS}) sont : Bitcoin, Ethereum, Solana, BNB, XRP, Cardano, Dogecoin, Avalanche, Polkadot, Chainlink. Le fichier seed \texttt{coin\_metadata.csv} catalogue 50 coins avec leur catégorie (Layer~1, DeFi, Meme, Payment, etc.).
+
+Les \textbf{10 paires Binance} en streaming temps réel : \texttt{btcusdt}, \texttt{ethusdt}, \texttt{solusdt}, \texttt{bnbusdt}, \texttt{xrpusdt}, \texttt{adausdt}, \texttt{dogeusdt}, \texttt{avaxusdt}, \texttt{dotusdt}, \texttt{linkusdt}.
+
+\subsubsection{Analyse de Sentiment}
+
+Le scoring de sentiment utilise \textbf{VADER} (Valence Aware Dictionary for sEntiment Reasoning), enrichi d'un \textbf{lexique crypto personnalisé de 63 termes}. Exemples de termes ajoutés :
+
+\begin{itemize}[leftmargin=*]
+    \item \texttt{mooning: +3.0}, \texttt{bullish: +2.5}, \texttt{hodl: +1.5} (termes positifs)
+    \item \texttt{rugpull: -3.5}, \texttt{rekt: -3.0}, \texttt{bearish: -2.5} (termes négatifs)
+\end{itemize}
+
+Le titre de chaque article est pondéré $\times 2$ par rapport au contenu pour capter le signal éditorial.
+
+\begin{warningbox}[Gestion des Limites API]
+CoinGecko limite à 30 appels/min (tier gratuit). Le pipeline utilise un seul appel \texttt{/coins/markets} par exécution pour récupérer les 50 premiers coins en une requête, évitant les erreurs 429. Un \texttt{RateLimiter} token-bucket à 25 appels/min offre une marge de sécurité de 5 appels.
+\end{warningbox}
+
+% ============================================================
+%           ARCHITECTURE ET STACK TECHNOLOGIQUE
+% ============================================================
+\section{Architecture et Stack Technologique}
+
+\subsection{Diagramme d'Architecture Global}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.2cm,
+    box/.style={rectangle, draw=primary, fill=primary!10, rounded corners, minimum width=2.2cm, minimum height=0.9cm, align=center, font=\small},
+    bigbox/.style={rectangle, draw=primary, fill=primary!5, rounded corners, minimum width=4cm, minimum height=1.2cm, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2mm]}, thick, primary},
+    layer/.style={rectangle, draw=muted, dashed, rounded corners, inner sep=0.4cm},
+]
+
+% Sources
+\node[box, fill=accent!20] (coingecko) {CoinGecko\\API};
+\node[box, fill=accent!20, right=of coingecko] (newsapi) {NewsAPI\\Reddit};
+\node[box, fill=accent!20, right=of newsapi] (binance) {Binance\\WebSocket};
+
+% Ingestion
+\node[box, below=1.2cm of coingecko] (airflow) {Airflow\\DAGs};
+\node[box, below=1.2cm of binance] (kafka) {Kafka\\(KRaft)};
+
+% Storage
+\node[bigbox, below=1.2cm of airflow, xshift=0.8cm] (minio) {\faBucket~MinIO\\bronze / silver / gold};
+\node[bigbox, right=0.8cm of minio] (postgres) {\faDatabase~PostgreSQL\\warehouse};
+
+% Transform
+\node[box, below=1.2cm of minio] (dbt) {dbt\\Transformations};
+\node[box, right=1.5cm of dbt] (stream) {Stream\\Processor};
+
+% Serving
+\node[box, fill=success!20, below=1.2cm of dbt, xshift=-0.8cm] (dashboard) {Streamlit\\Dashboard};
+\node[box, fill=success!20, right=0.8cm of dashboard] (api) {FastAPI\\REST API};
+\node[box, fill=success!20, right=0.8cm of api] (grafana) {Grafana\\Monitoring};
+
+% Arrows
+\draw[arrow] (coingecko) -- (airflow);
+\draw[arrow] (newsapi) -- (airflow);
+\draw[arrow] (binance) -- (kafka);
+\draw[arrow] (airflow) -- (minio);
+\draw[arrow] (kafka) -- (stream);
+\draw[arrow] (minio) -- (postgres);
+\draw[arrow] (postgres) -- (dbt);
+\draw[arrow] (stream) -- (postgres);
+\draw[arrow] (dbt) -- (dashboard);
+\draw[arrow] (postgres) -- (api);
+\draw[arrow] (postgres) -- (grafana);
+
+% Layer labels
+\node[above=0.3cm of newsapi, font=\bfseries\color{muted}] {SOURCES};
+\node[left=0.3cm of airflow, font=\bfseries\color{muted}, rotate=90, anchor=south] {INGESTION};
+\node[left=0.3cm of minio, font=\bfseries\color{muted}, rotate=90, anchor=south] {STOCKAGE};
+\node[left=0.3cm of dbt, font=\bfseries\color{muted}, rotate=90, anchor=south] {TRANSFORM};
+\node[left=0.3cm of dashboard, font=\bfseries\color{muted}, rotate=90, anchor=south] {SERVING};
+
+\end{tikzpicture}
+\caption{Architecture globale de CryptoPulse}
+\end{figure}
+
+\subsection{Justification de l'Architecture Data}
+
+\begin{infobox}[Pourquoi une Architecture Lakehouse~?]
+L'architecture Lakehouse combine les avantages du Data Lake (stockage brut, coût faible, flexibilité) avec ceux du Data Warehouse (requêtes rapides, schéma structuré). Cette approche est idéale pour notre cas d'usage qui nécessite à la fois :
+\begin{itemize}
+    \item Conservation des données brutes pour audit et retraitement (Data Lake — MinIO)
+    \item Requêtes analytiques rapides pour le dashboard (Warehouse — PostgreSQL)
+\end{itemize}
+\end{infobox}
+
+\subsection{Stack Technologique et Justifications}
+
+\begin{table}[H]
+\centering
+\caption{Technologies utilisées et justifications}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+\toprule
+\textbf{Couche} & \textbf{Technologie} & \textbf{Justification} \\
+\midrule
+Ingestion Batch & Python + httpx & Client HTTP asynchrone, léger, gestion native des timeouts \\
+Ingestion Stream & Kafka (KRaft) & Standard industrie, throughput élevé, exactement-une-fois \\
+Data Lake & MinIO & Compatible S3, gratuit, interface web pour exploration \\
+Data Warehouse & PostgreSQL 16 & Robuste, excellent support dbt, indexation performante \\
+Format & Parquet (PyArrow) & Colonnaire, compressé, schéma strict \\
+Transformation & dbt-core & SQL-first, testable, documentation auto-générée \\
+Orchestration & Apache Airflow 2.9 & Standard industrie, UI riche, gestion des dépendances \\
+Dashboard & Streamlit & Python-natif, rafraîchissement temps réel, déploiement gratuit \\
+API & FastAPI & Asynchrone, documentation Swagger automatique \\
+Monitoring & Grafana + Prometheus & Métriques pipelines, alertes configurables \\
+Sentiment & VADER (nltk) & Pas de dépendance API, rapide, adapté aux réseaux sociaux \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+%                  ARCHITECTURE MEDALLION
+% ============================================================
+\subsection{Architecture Medallion (Bronze / Silver / Gold)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=#1, fill=#1!15, rounded corners=8pt, minimum width=3cm, minimum height=2cm, align=center},
+    arrow/.style={-{Stealth[length=3mm]}, very thick, #1},
+]
+
+% Boxes
+\node[box=danger] (bronze) at (0,0) {\textbf{BRONZE}\\[0.2cm]\small JSON brut\\Immutable\\30 jours};
+\node[box=accent] (silver) at (5,0) {\textbf{SILVER}\\[0.2cm]\small Parquet nettoyé\\Dédupliqué\\Typé};
+\node[box=success] (gold) at (10,0) {\textbf{GOLD}\\[0.2cm]\small Agrégations\\Business-ready\\PostgreSQL};
+
+% Arrows with labels
+\draw[arrow=primary] (bronze) -- node[above, font=\small] {Nettoyage} node[below, font=\small\itshape] {PyArrow} (silver);
+\draw[arrow=primary] (silver) -- node[above, font=\small] {Agrégation} node[below, font=\small\itshape] {dbt} (gold);
+
+\end{tikzpicture}
+\caption{Architecture Medallion dans MinIO}
+\end{figure}
+
+\textbf{Bronze} : Données brutes au format JSON, partitionnées par \texttt{source/year/month/day/hour/}. Aucune transformation, conservation 30 jours.
+
+\textbf{Silver} : Données nettoyées au format Parquet. Déduplication par clé composite \texttt{(coin\_id, timestamp)}, typage strict, gestion des nulls.
+
+\textbf{Gold} : Agrégations métier prêtes pour le dashboard. Chargées dans PostgreSQL pour requêtes rapides.
+
+\subsection{Alternatives Rejetées et Justifications}
+
+\begin{table}[H]
+\centering
+\caption{Comparatif des choix technologiques}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Choix retenu} & \textbf{Alternative} & \textbf{Raison du choix} \\
+\midrule
+PostgreSQL 16 & DuckDB & PostgreSQL supporte les lectures concurrentes (dashboard + API + dbt simultanés). DuckDB est mono-processus. \\
+MinIO (S3) & Système de fichiers local & MinIO impose la discipline de l'API S3, facilitant une migration vers AWS. Interface web pour l'exploration des données. \\
+Kafka KRaft & Kafka + Zookeeper & KRaft supprime la dépendance à Zookeeper (un container de moins), simplifie le déploiement. \\
+VADER & FinBERT / LLM & Zéro coût API, exécution locale, déterministe, rapide ($< 1$ms/article). Suffisant pour le sentiment basique. \\
+Streamlit & Metabase / Superset & Python-natif, visualisations temps réel custom, déploiement cloud gratuit, prototypage rapide. \\
+dbt & Transformations Python pures & SQL-first, testable nativement, auto-documentation, lignage de données intégré. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Lignage de Données (Data Lineage)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.8cm,
+    src/.style={rectangle, draw=danger, fill=danger!10, rounded corners, minimum width=2.2cm, minimum height=0.6cm, align=center, font=\scriptsize},
+    stg/.style={rectangle, draw=accent, fill=accent!10, rounded corners, minimum width=2.2cm, minimum height=0.6cm, align=center, font=\scriptsize},
+    inter/.style={rectangle, draw=primary, fill=primary!10, rounded corners, minimum width=2.2cm, minimum height=0.6cm, align=center, font=\scriptsize},
+    mart/.style={rectangle, draw=success, fill=success!20, rounded corners, minimum width=2.2cm, minimum height=0.6cm, align=center, font=\scriptsize\bfseries},
+    arr/.style={-{Stealth[length=1.5mm]}, thick, muted},
+]
+
+% Sources (raw tables)
+\node[src] (fmh) at (0,0) {fact\_market\\\_hourly};
+\node[src] (ft1) at (3.5,0) {fact\_trades\\\_1min};
+\node[src] (fs) at (7,0) {fact\_sentiment};
+\node[src] (fva) at (10.5,0) {fact\_volume\\\_anomalies};
+
+% Staging
+\node[stg, below=0.8cm of fmh] (smd) {stg\_market\\\_data};
+\node[stg, below=0.8cm of ft1] (st) {stg\_trades};
+\node[stg, below=0.8cm of fs] (ss) {stg\_sentiment};
+
+% Intermediate
+\node[inter, below=0.8cm of st] (iho) {int\_hourly\\\_ohlcv};
+\node[inter, below=0.8cm of ss] (isa) {int\_sentiment\\\_agg};
+
+% Marts
+\node[mart, below=1.2cm of smd, xshift=0.5cm] (mmr) {mart\_market\\\_regime};
+\node[mart, below=1.2cm of iho, xshift=0.8cm] (msc) {mart\_sentiment\\\_correlation};
+\node[mart, below=0.8cm of msc, xshift=-2cm] (md) {mart\_dashboard};
+
+% Arrows
+\draw[arr] (fmh) -- (smd);
+\draw[arr] (ft1) -- (st);
+\draw[arr] (fs) -- (ss);
+\draw[arr] (st) -- (iho);
+\draw[arr] (ss) -- (isa);
+\draw[arr] (smd) -- (mmr);
+\draw[arr] (smd.south) -- ++(0,-0.4) -| (msc.north west);
+\draw[arr] (isa) -- (msc);
+\draw[arr] (mmr.south) -- ++(0,-0.3) -| (md.north west);
+\draw[arr] (msc.south) -- (md.north);
+\draw[arr] (iho.south) -- ++(0,-0.3) -| (md.north east);
+\draw[arr] (fva.south) -- ++(0,-3.5) -| (md.east);
+
+% Legend
+\node[font=\scriptsize\bfseries, anchor=west] at (-1,-5.5) {Légende :};
+\node[src, minimum width=1cm, right=1.5cm, anchor=west] at (0,-5.5) {Source};
+\node[stg, minimum width=1cm, right=3.5cm, anchor=west] at (0,-5.5) {Staging};
+\node[inter, minimum width=1cm, right=5.5cm, anchor=west] at (0,-5.5) {Intermédiaire};
+\node[mart, minimum width=1cm, right=7.8cm, anchor=west] at (0,-5.5) {Mart};
+
+\end{tikzpicture}
+\caption{Lignage de données dans dbt — des sources aux marts}
+\end{figure}
+
+\subsection{Indexation et Performance}
+
+Le schéma PostgreSQL \texttt{warehouse} comporte \textbf{6 index de performance} optimisés pour les requêtes du dashboard (tri DESC par timestamp) :
+
+\begin{lstlisting}[language=SQL, caption=Index principaux]
+CREATE INDEX idx_market_hourly_ts ON fact_market_hourly(coin_id, timestamp DESC);
+CREATE INDEX idx_trades_1min_ts ON fact_trades_1min(pair, window_start DESC);
+CREATE INDEX idx_sentiment_ts ON fact_sentiment(coin_id, window_start DESC);
+CREATE INDEX idx_anomalies_ts ON fact_volume_anomalies(detected_at DESC);
+CREATE INDEX idx_regime_ts ON mart_market_regime(coin_id, timestamp DESC);
+CREATE INDEX idx_dashboard_ts ON mart_dashboard(coin_id, snapshot_time DESC);
+\end{lstlisting}
+
+% ============================================================
+%              PIPELINE ET TRANSFORMATIONS
+% ============================================================
+\section{Pipeline et Transformations Métier}
+
+\subsection{Schéma du Pipeline Annoté}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    step/.style={rectangle, draw=primary, fill=primary!10, rounded corners, minimum width=2.5cm, minimum height=0.7cm, align=center, font=\small},
+    data/.style={cylinder, draw=accent, fill=accent!10, shape border rotate=90, aspect=0.3, minimum width=1.8cm, minimum height=0.6cm, font=\small},
+    arrow/.style={-{Stealth[length=2mm]}, thick, primary!70},
+]
+
+% DAG 1: Market Data
+\node[font=\bfseries\color{primary}] (dag1title) at (0,0) {DAG 1: market\_data\_pipeline (Horaire)};
+
+\node[step, below=0.4cm of dag1title] (fetch1) {fetch\_coingecko};
+\node[step, right=0.5cm of fetch1] (bronze1) {upload\_bronze};
+\node[step, right=0.5cm of bronze1] (silver1) {clean\_to\_silver};
+\node[step, right=0.5cm of silver1] (load1) {load\_postgres};
+\node[step, right=0.5cm of load1] (dbt1) {dbt\_run};
+
+\draw[arrow] (fetch1) -- (bronze1);
+\draw[arrow] (bronze1) -- (silver1);
+\draw[arrow] (silver1) -- (load1);
+\draw[arrow] (load1) -- (dbt1);
+
+% DAG 2: Sentiment
+\node[font=\bfseries\color{primary}, below=1.2cm of dag1title] (dag2title) {DAG 2: sentiment\_pipeline (6 heures)};
+
+\node[step, below=0.4cm of dag2title] (fetchnews) {fetch\_newsapi};
+\node[step, below=0.4cm of fetchnews] (fetchreddit) {fetch\_reddit};
+\node[step, right=1.3cm of fetchnews, yshift=-0.5cm] (score) {score\_sentiment};
+\node[step, right=0.5cm of score] (bronze2) {upload\_bronze};
+\node[step, right=0.5cm of bronze2] (load2) {load\_postgres};
+
+\draw[arrow] (fetchnews) -- (score);
+\draw[arrow] (fetchreddit) -- (score);
+\draw[arrow] (score) -- (bronze2);
+\draw[arrow] (bronze2) -- (load2);
+
+% Streaming
+\node[font=\bfseries\color{primary}, below=1.5cm of fetchreddit] (streamtitle) {Service Streaming (Continu)};
+
+\node[step, fill=accent!20, below=0.4cm of streamtitle] (binancews) {binance\_producer};
+\node[data, right=0.8cm of binancews] (kafkatopic) {Kafka\\raw.trades};
+\node[step, right=0.8cm of kafkatopic] (processor) {stream\_processor};
+\node[step, right=0.5cm of processor] (anomaly) {anomaly\_detect};
+
+\draw[arrow] (binancews) -- (kafkatopic);
+\draw[arrow] (kafkatopic) -- (processor);
+\draw[arrow] (processor) -- (anomaly);
+
+\end{tikzpicture}
+\caption{Flux des pipelines Airflow et Streaming}
+\end{figure}
+
+\subsection{Transformations Métier Détaillées}
+
+\subsubsection{T1 — Agrégation OHLCV 1 Minute (Streaming)}
+
+\begin{infobox}[Transformation T1]
+\textbf{Input} : Trades bruts depuis Kafka (\texttt{raw.trades}) \\
+\textbf{Logique} : Fenêtre tumbling de 60 secondes par paire de trading $\rightarrow$ calcul de Open, High, Low, Close, Volume, VWAP, nombre de trades \\
+\textbf{Output} : \texttt{fact\_trades\_1min} dans PostgreSQL (upsert idempotent via \texttt{ON CONFLICT DO UPDATE})
+\end{infobox}
+
+Le calcul du \textbf{VWAP} (Volume Weighted Average Price) par fenêtre est défini par :
+
+$$\text{VWAP} = \frac{\sum_{i=1}^{n} p_i \cdot q_i}{\sum_{i=1}^{n} q_i}$$
+
+où $p_i$ est le prix du trade $i$ et $q_i$ sa quantité.
+
+\textbf{WindowBuffer} : Chaque paire maintient un buffer qui accumule les trades dans des fenêtres de 1 minute \textbf{alignées sur l'horloge} (plancher à la minute courante). Les fenêtres sont flushées vers PostgreSQL quand :
+\begin{itemize}[leftmargin=*]
+    \item Le trade suivant tombe dans une nouvelle minute (détection de frontière)
+    \item Un timeout de poll Kafka détecte une fenêtre stale ($>$ minute courante)
+    \item Le service s'arrête (shutdown graceful : flush avec \texttt{is\_partial=True})
+\end{itemize}
+
+\textbf{Dead-Letter Queue} : Les messages Kafka non parsables sont redirigés vers le topic \texttt{dlq.trades} au lieu d'être silencieusement ignorés, permettant le diagnostic post-mortem.
+
+\begin{lstlisting}[language=Python, caption=Extrait du calcul OHLCV]
+def compute_ohlcv(trades: List[Trade]) -> OHLCV:
+    return OHLCV(
+        open=trades[0].price,
+        high=max(t.price for t in trades),
+        low=min(t.price for t in trades),
+        close=trades[-1].price,
+        volume=sum(t.quantity for t in trades),
+        vwap=sum(t.price * t.quantity for t in trades)
+             / sum(t.quantity for t in trades),
+        trade_count=len(trades)
+    )
+\end{lstlisting}
+
+\subsubsection{T2 — Scoring et Agrégation du Sentiment (Batch)}
+
+\begin{infobox}[Transformation T2]
+\textbf{Input} : Articles NewsAPI + Posts Reddit \\
+\textbf{Logique} : Score VADER par article $\rightarrow$ moyenne pondérée par fenêtre de 6h \\
+\textbf{Output} : \texttt{fact\_sentiment} avec colonnes : \texttt{coin\_id}, \texttt{window\_start}, \texttt{avg\_sentiment}, \texttt{article\_count}, \texttt{dominant\_source}
+\end{infobox}
+
+Le sentiment moyen pondéré pour un coin $c$ dans une fenêtre $w$ est calculé par :
+
+$$\bar{s}_{c,w} = \frac{\sum_{i \in \text{news}} 2 \cdot s_i + \sum_{j \in \text{reddit}} 1 \cdot s_j}{2 \cdot |\text{news}| + |\text{reddit}|}$$
+
+Les articles de médias majeurs reçoivent un poids de 2 (signal éditorial plus fiable), les posts Reddit un poids de 1. La source dominante est identifiée via \texttt{Counter.most\_common()}.
+
+\subsubsection{T3 — Classification des Régimes de Marché (dbt)}
+
+\begin{table}[H]
+\centering
+\caption{Règles de classification des régimes de marché}
+\rowcolors{2}{primary!5}{white}
+\begin{tabular}{l c c l}
+\toprule
+\textbf{Régime} & \textbf{Rendement 24h} & \textbf{Volatilité 24h} & \textbf{Interprétation} \\
+\midrule
+\textcolor{success}{Bull} & $> 2\%$ & $< 5\%$ & Hausse stable \\
+\textcolor{danger}{Bear} & $< -2\%$ & $< 5\%$ & Baisse stable \\
+\textcolor{accent}{Volatile Bull} & $> 0\%$ & $\geq 5\%$ & Hausse instable \\
+\textcolor{accent}{Volatile Bear} & $\leq 0\%$ & $\geq 5\%$ & Baisse instable \\
+\textcolor{muted}{Sideways} & $|r| \leq 2\%$ & $< 3\%$ & Consolidation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{T4 — Corrélation Sentiment-Prix (dbt)}
+
+Cette transformation calcule la \textbf{corrélation de Pearson glissante sur 7 jours} entre le score de sentiment et la variation de prix sur 6 heures. La corrélation est définie par :
+
+$$r_{xy} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2 \cdot \sum_{i=1}^{n} (y_i - \bar{y})^2}}$$
+
+où $x_i$ est le sentiment moyen et $y_i$ la variation de prix. Le modèle calcule également des \textbf{corrélations décalées} à 6h, 12h et 24h pour capturer l'effet retardé du sentiment sur les prix. Les coins avec $|r| > 0.6$ sont marqués \texttt{is\_sentiment\_driven = TRUE}. Un minimum de 5 points de données est requis (\texttt{HAVING COUNT(*) >= 5}) pour assurer la significativité statistique.
+
+\subsubsection{T5 — Détection d'Anomalies de Volume (Streaming)}
+
+\begin{infobox}[Transformation T5]
+\textbf{Input} : Volumes 1-minute depuis \texttt{fact\_trades\_1min} \\
+\textbf{Logique} : Détection de spikes de volume par rapport à la distribution récente \\
+\textbf{Output} : \texttt{fact\_volume\_anomalies} (append-only)
+\end{infobox}
+
+Une anomalie est détectée lorsque le volume $V_t$ d'une bougie dépasse le seuil :
+
+$$V_t > \mu_{60} + 3\sigma_{60}$$
+
+où $\mu_{60}$ et $\sigma_{60}$ sont la moyenne et l'écart-type calculés sur les 60 dernières observations. La classe \texttt{RollingStats} maintient un \texttt{deque} de taille 60 par paire pour un calcul incrémental efficace. Les gardes suivantes sont appliquées :
+
+\begin{itemize}[leftmargin=*]
+    \item Minimum de 10 observations requises pour la détection (éviter les faux positifs au démarrage)
+    \item Protection \texttt{max(0.0, variance)} avant \texttt{sqrt()} pour éviter les erreurs de domaine dues à la précision des flottants
+    \item Enrichissement de chaque anomalie avec l'événement de news le plus proche ($\pm 30$ minutes) via un time-join avec \texttt{fact\_sentiment}
+\end{itemize}
+
+% ============================================================
+%              ORCHESTRATION ET AUTOMATISATION
+% ============================================================
+\section{Orchestration et Automatisation}
+
+\subsection{DAGs Airflow}
+
+\begin{table}[H]
+\centering
+\caption{Configuration des DAGs Airflow}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l c c X}
+\toprule
+\textbf{DAG} & \textbf{Schedule} & \textbf{SLA} & \textbf{Description} \\
+\midrule
+market\_data\_pipeline & \texttt{0 * * * *} & 15 min & Ingestion CoinGecko, transformation, chargement \\
+sentiment\_pipeline & \texttt{0 */6 * * *} & 10 min & Collecte news/Reddit, scoring VADER \\
+dbt\_daily\_refresh & \texttt{0 2 * * *} & 30 min & Rafraîchissement complet des modèles dbt \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Gestion des Erreurs et Résilience}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=primary, fill=primary!10, rounded corners, minimum width=3cm, minimum height=1.2cm, align=center, font=\small},
+]
+
+\node[box] (retry) at (0,0) {\faRedo~\textbf{Retry}\\3 tentatives\\Backoff exponentiel};
+\node[box] (logging) at (4.5,0) {\faFileAlt~\textbf{Logs Structurés}\\JSON + correlation\_id\\Machine-parseable};
+\node[box] (alert) at (9,0) {\faBell~\textbf{Alertes}\\Slack/Email\\Grafana thresholds};
+
+\end{tikzpicture}
+\caption{Mécanismes de résilience}
+\end{figure}
+
+\begin{lstlisting}[language=Python, caption=Exemple de log structuré]
+{
+    "timestamp": "2026-02-09T14:23:01Z",
+    "level": "info",
+    "event": "coingecko_fetch_complete",
+    "correlation_id": "abc-123",
+    "records_fetched": 50,
+    "duration_ms": 1234
+}
+\end{lstlisting}
+
+% ============================================================
+%               INTERFACE DE RESTITUTION
+% ============================================================
+\section{Interface de Restitution}
+
+Le projet propose deux interfaces de restitution complémentaires : un \textbf{dashboard interactif} Streamlit pour l'exploration visuelle et une \textbf{API REST} FastAPI pour l'intégration programmatique.
+
+\subsection{Dashboard Streamlit}
+
+Le dashboard est organisé en \textbf{4 pages} avec rafraîchissement automatique :
+
+\begin{table}[H]
+\centering
+\caption{Pages du dashboard Streamlit}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{c l c X}
+\toprule
+\textbf{\#} & \textbf{Page} & \textbf{Refresh} & \textbf{Contenu} \\
+\midrule
+1 & Live Market & 10s & Ticker des prix top 10, chandelier 1-min (Plotly), marqueurs d'anomalies, badge de régime \\
+2 & Sentiment & 30s & Heatmap sentiment coins$\times$temps, overlay prix/sentiment dual-Y, leaderboard corrélation \\
+3 & Historical & Manuel & Comparaison multi-coins normalisée (base 100), timeline des régimes, métriques de qualité \\
+4 & Pipeline Health & Manuel & Grafana embarqué (iframe kiosk), liens vers services (Airflow, MinIO, API) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Performance} : Toutes les requêtes vers PostgreSQL sont cachées via \texttt{@st.cache\_data(ttl=10)} pour minimiser la latence. Le module \texttt{data\_loader.py} expose 8 fonctions de requête utilisant \texttt{psycopg2} + \texttt{pandas}.
+
+% Placeholder pour captures d'écran — décommenter quand les images sont disponibles :
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.95\textwidth]{dashboard_live_market.png}
+% \caption{Page Live Market — Chandelier BTCUSDT avec anomalies de volume}
+% \end{figure}
+
+\subsection{API REST FastAPI}
+
+L'API expose \textbf{7 endpoints} documentés automatiquement via Swagger UI (\texttt{/docs}) et ReDoc (\texttt{/redoc}).
+
+\begin{table}[H]
+\centering
+\caption{Endpoints de l'API REST}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Endpoint} & \textbf{Méthode} & \textbf{Description} \\
+\midrule
+\texttt{/health} & GET & Vérification de santé, retourne version \\
+\texttt{/metrics} & GET & Métriques Prometheus (\texttt{api\_up 1}) \\
+\texttt{/api/v1/prices} & GET & Données horaires CoinGecko (1--720h) \\
+\texttt{/api/v1/prices/live} & GET & Bougies 1-min Binance (exclut partielles) \\
+\texttt{/api/v1/sentiment} & GET & Série temporelle de sentiment (1--30 jours) \\
+\texttt{/api/v1/sentiment/correlations} & GET & Leaderboard corrélation sentiment-prix \\
+\texttt{/api/v1/alerts} & GET & Anomalies de volume (1--100 résultats) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Architecture technique} : Chaque router crée son propre pool \texttt{asyncpg.Pool} (min=2, max=5) avec \texttt{search\_path=warehouse}. Les modèles de réponse sont validés via \textbf{Pydantic v2} (\texttt{PriceRecord}, \texttt{TradeCandle}, \texttt{SentimentRecord}, \texttt{AlertRecord}).
+
+\subsection{URLs d'Accès}
+
+\begin{table}[H]
+\centering
+\rowcolors{2}{primary!5}{white}
+\begin{tabular}{l l}
+\toprule
+\textbf{Service} & \textbf{URL} \\
+\midrule
+Dashboard Streamlit & \url{http://localhost:8501} \\
+API Swagger & \url{http://localhost:8000/docs} \\
+Déploiement cloud & \url{https://cryptopulse.streamlit.app} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+%                       TESTS
+% ============================================================
+\section{Tests et Qualité des Données}
+
+\subsection{Stratégie de Tests}
+
+\begin{table}[H]
+\centering
+\caption{Suite de tests complète}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{c l l X}
+\toprule
+\textbf{\#} & \textbf{Test} & \textbf{Type} & \textbf{Validation} \\
+\midrule
+1 & test\_coingecko\_parsing & Unit & Parsing JSON, gestion des champs manquants, extraction dim\_coins \\
+2 & test\_sentiment\_scoring & Unit & Score VADER dans [-1, 1], lexique crypto, pondération titre \\
+3 & test\_ohlcv\_aggregation & Unit & Calcul correct Open/High/Low/Close/VWAP, fenêtres partielles \\
+4 & test\_anomaly\_detection & Unit & Détection volume $> 3\sigma$, rolling stats, éviction de fenêtre \\
+5 & test\_schema\_validation & Unit & Schéma PyArrow rejeté si types incorrects ou colonnes manquantes \\
+6 & test\_data\_quality & Unit & Fraîcheur timestamps, contraintes (prix > 0), déduplication \\
+7 & test\_transformations & Unit & Classification régime (11 cas), flag sentiment-driven, OHLCV \\
+8 & assert\_price\_positive & dbt & Tous les prix $> 0$ et NOT NULL dans fact\_market\_hourly \\
+9 & assert\_sentiment\_range & dbt & Scores sentiment $\in [-1, 1]$ et NOT NULL \\
+10 & assert\_no\_future & dbt & Aucun timestamp $>$ NOW()+5min sur 3 tables (UNION ALL) \\
+11 & not\_null / unique & dbt & Clés primaires non-null et uniques sur dim\_coins, facts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Stratégie de Qualité des Données}
+
+La qualité des données est assurée à \textbf{chaque étape} du pipeline :
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Validation de schéma (ingestion)} : Les données sont validées via des schémas PyArrow stricts définis dans \texttt{storage/schemas.py}. La fonction \texttt{validate\_table()} rejette tout enregistrement non conforme au typage attendu (ex: prix en \texttt{float64}, timestamp en \texttt{timestamp[us]}).
+    
+    \item \textbf{Écritures idempotentes (chargement)} : Toutes les insertions PostgreSQL utilisent \texttt{ON CONFLICT DO UPDATE} ou \texttt{DO NOTHING}, garantissant que les ré-exécutions du pipeline ne créent pas de doublons.
+    
+    \item \textbf{Dead-Letter Queue (streaming)} : Les messages Kafka non parsables sont redirigés vers \texttt{dlq.trades} au lieu d'être silencieusement ignorés.
+    
+    \item \textbf{Tests dbt (transformation)} : Les tests \texttt{not\_null} et \texttt{unique} définis dans \texttt{schema.yml} vérifient l'intégrité des clés primaires de toutes les tables sources.
+    
+    \item \textbf{Couverture de tests} : Mesurée via \texttt{pytest-cov} (commande \texttt{make test-cov}), couvrant 7 fichiers de tests et $\approx$ 50 cas de test.
+\end{enumerate}
+
+\subsection{Exécution des Tests}
+
+\begin{lstlisting}[language=bash, caption=Commandes de test]
+# Tests unitaires Python
+make test          # pytest tests/
+make test-cov      # Avec couverture
+
+# Tests dbt
+make test-dbt      # dbt test
+\end{lstlisting}
+
+% ============================================================
+%              DÉPLOIEMENT ET MONITORING
+% ============================================================
+\section{Déploiement et Monitoring}
+
+\subsection{Prérequis}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Docker} $\geq$ 24.0 et \textbf{Docker Compose} v2
+    \item \textbf{RAM} : minimum 4 GB disponibles (3 GB alloués aux services)
+    \item \textbf{Ports} : 8501, 8000, 8080, 9001, 9090, 3000, 9092, 5432 libres
+    \item \textbf{Clés API} : CoinGecko (optionnel), NewsAPI, Reddit (client ID + secret)
+\end{itemize}
+
+\subsection{Installation et Démarrage}
+
+\begin{lstlisting}[language=bash, caption=Déploiement complet en 4 commandes]
+# 1. Cloner le depot
+git clone https://github.com/naimbenjedou/cryptopulse.git
+cd cryptopulse
+
+# 2. Configurer les variables d'environnement
+cp .env.example .env
+# Editer .env avec vos cles API
+
+# 3. Construire et demarrer (11 services)
+make build && make up
+
+# 4. Charger les donnees historiques (optionnel)
+make seed
+\end{lstlisting}
+
+\begin{warningbox}[Variables d'environnement requises]
+Le fichier \texttt{.env} doit contenir : \texttt{NEWSAPI\_KEY}, \texttt{REDDIT\_CLIENT\_ID}, \texttt{REDDIT\_CLIENT\_SECRET}, \texttt{REDDIT\_USER\_AGENT}. Les clés CoinGecko et Binance ne sont pas requises (APIs publiques).
+\end{warningbox}
+
+\subsection{Architecture Docker (11 Services)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.6cm,
+    svc/.style={rectangle, draw=primary, fill=primary!10, rounded corners, minimum width=2cm, minimum height=0.55cm, align=center, font=\scriptsize},
+    init/.style={rectangle, draw=muted, fill=muted!10, rounded corners, dashed, minimum width=2cm, minimum height=0.55cm, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=1.5mm]}, thick, muted},
+]
+
+% Infrastructure
+\node[svc] (pg) at (0,0) {PostgreSQL\\:5432};
+\node[svc, right=1cm of pg] (minio) {MinIO\\:9000/:9001};
+\node[svc, right=1cm of minio] (kafka) {Kafka KRaft\\:9092};
+
+% Init containers
+\node[init, below=0.8cm of pg] (initpg) {init-postgres};
+\node[init, below=0.8cm of minio] (initminio) {init-minio};
+\node[init, below=0.8cm of kafka, xshift=-0.5cm] (initaf) {airflow-init};
+
+% Services
+\node[svc, below=0.8cm of initpg] (afweb) {airflow-web\\:8080};
+\node[svc, right=0.6cm of afweb] (afsched) {airflow-sched};
+\node[svc, right=0.6cm of afsched] (stream) {streaming\\:8001};
+
+% Serving
+\node[svc, fill=success!15, below=0.8cm of afweb] (dash) {dashboard\\:8501};
+\node[svc, fill=success!15, right=0.6cm of dash] (api) {api\\:8000};
+\node[svc, fill=accent!15, right=0.6cm of api] (prom) {prometheus\\:9090};
+\node[svc, fill=accent!15, right=0.6cm of prom] (graf) {grafana\\:3000};
+
+% Arrows (depends_on)
+\draw[arr] (initpg) -- (pg);
+\draw[arr] (initminio) -- (minio);
+\draw[arr] (initaf) -- (pg);
+\draw[arr] (afweb) -- (initaf);
+\draw[arr] (afsched) -- (initaf);
+\draw[arr] (stream) -- (kafka);
+\draw[arr] (stream) -- (pg);
+\draw[arr] (dash) -- (pg);
+\draw[arr] (api) -- (pg);
+\draw[arr] (graf) -- (prom);
+
+\end{tikzpicture}
+\caption{Architecture Docker Compose — flèches = \texttt{depends\_on}}
+\end{figure}
+
+\subsection{Ressources Requises}
+
+\begin{table}[H]
+\centering
+\caption{Allocation mémoire par service}
+\rowcolors{2}{primary!5}{white}
+\begin{tabular}{l r l}
+\toprule
+\textbf{Service} & \textbf{Mémoire} & \textbf{Notes} \\
+\midrule
+PostgreSQL & 512 MB & Metadata Airflow + Warehouse \\
+Kafka (KRaft) & 512 MB & Heap: 256 MB, pas de Zookeeper \\
+Airflow (Webserver + Scheduler) & 896 MB & LocalExecutor \\
+MinIO & 256 MB & Data Lake S3-compatible \\
+Streaming & 256 MB & Producer + Processor \\
+Dashboard + API & 384 MB & Streamlit + FastAPI \\
+Grafana + Prometheus & 256 MB & Monitoring \\
+\midrule
+\textbf{Total} & \textbf{$\approx$ 3 GB} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Commandes Makefile}
+
+\begin{table}[H]
+\centering
+\caption{Principales commandes du Makefile}
+\rowcolors{2}{primary!5}{white}
+\begin{tabular}{l l}
+\toprule
+\textbf{Commande} & \textbf{Action} \\
+\midrule
+\texttt{make up} & Démarrer tous les services \\
+\texttt{make down} & Arrêter les services (conserver les volumes) \\
+\texttt{make build} & Construire les images Docker \\
+\texttt{make test} & Exécuter les tests pytest \\
+\texttt{make test-dbt} & Exécuter les tests dbt \\
+\texttt{make logs} & Afficher les logs de tous les services \\
+\texttt{make status} & Vérifier l'état des containers \\
+\texttt{make health} & Vérification de santé du pipeline \\
+\texttt{make seed} & Charger les données historiques \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Endpoints de Service}
+
+\begin{table}[H]
+\centering
+\rowcolors{2}{primary!5}{white}
+\begin{tabular}{l l l}
+\toprule
+\textbf{Service} & \textbf{URL} & \textbf{Credentials} \\
+\midrule
+Dashboard Streamlit & \url{http://localhost:8501} & — \\
+API FastAPI (Swagger) & \url{http://localhost:8000/docs} & — \\
+Airflow UI & \url{http://localhost:8080} & admin / admin \\
+MinIO Console & \url{http://localhost:9001} & minioadmin / ... \\
+Grafana & \url{http://localhost:3000} & admin / admin \\
+Prometheus & \url{http://localhost:9090} & — \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Monitoring}
+
+Le monitoring repose sur \textbf{Prometheus + Grafana} :
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Prometheus} scrape les métriques toutes les 15 secondes (10s pour le streaming) depuis 3 targets : streaming (:8001), API (:8000), et Prometheus lui-même
+    \item \textbf{Grafana} est auto-provisionné avec un datasource Prometheus et un dashboard \texttt{pipeline\_health.json}. L'accès anonyme est activé (rôle Viewer) pour l'embedding dans Streamlit
+    \item Le service streaming expose un endpoint \texttt{/health} retournant 200 si un message a été reçu dans les 2 dernières minutes, 503 sinon
+\end{itemize}
+
+% ============================================================
+%           DIFFICULTÉS ET PERSPECTIVES
+% ============================================================
+\section{Difficultés, Solutions et Perspectives}
+
+\subsection{Difficultés Rencontrées}
+
+\begin{table}[H]
+\centering
+\caption{Problèmes rencontrés et solutions}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+\textbf{Problème} & \textbf{Contexte} & \textbf{Solution} \\
+\midrule
+Rate Limiting CoinGecko & Le tier gratuit limite à 30 appels/min. Avec 50 coins à récupérer individuellement, le pipeline déclenchait des erreurs HTTP 429 systématiquement. & Refactoring pour utiliser un seul appel \texttt{/coins/markets} retournant les 50 coins en une requête. Ajout d'un \texttt{RateLimiter} token-bucket à 25/min avec marge de sécurité. \\
+Kafka Networking & Les producers et consumers dans des containers Docker différents ne pouvaient pas résoudre le broker Kafka. La configuration \texttt{localhost} échouait en inter-container. & Configuration de \texttt{KAFKA\_ADVERTISED\_LISTENERS} avec le nom de service Docker (\texttt{kafka:9092}). KRaft simplifie en éliminant Zookeeper. \\
+Airflow DB Migration & Airflow nécessite son schéma PostgreSQL au démarrage, mais le schéma \texttt{warehouse} n'existait pas encore lors du premier \texttt{airflow db migrate}. & Script \texttt{init\_postgres\_schema.py} exécuté comme container init avec \texttt{depends\_on: service\_completed\_successfully} avant \texttt{airflow-init}. \\
+Latence Streamlit & Les requêtes SQL directes sur les tables de faits causaient des latences de 2--5 secondes au rafraîchissement du dashboard (tables avec 100k+ lignes). & Cache applicatif via \texttt{@st.cache\_data(ttl=10)} sur toutes les fonctions de requête + index \texttt{DESC} sur les colonnes timestamp pour les requêtes récentes. \\
+Précision Flottants & Le calcul incrémentiel de la variance dans \texttt{RollingStats} pouvait produire des valeurs négatives proches de zéro dues à l'arithmétique flottante, causant une erreur \texttt{math domain error} au \texttt{sqrt()}. & Garde \texttt{max(0.0, variance)} avant le calcul de l'écart-type. Minimum de 10 observations requis avant la détection d'anomalies. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Limites du Système Actuel}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Scalabilité horizontale} : Le déploiement actuel est mono-serveur. Kafka est configuré avec un seul broker et Airflow utilise le LocalExecutor (pas de worker distribué).
+    \item \textbf{Historique limité} : Retention de 30 jours en bronze et 90 jours en silver par contrainte de stockage. Une extension nécessiterait un stockage objet cloud.
+    \item \textbf{Sentiment basique} : VADER ne capture pas le sarcasme, l'ironie ou les nuances spécifiques au jargon crypto avancé. Les termes custom (63) améliorent la couverture mais ne remplacent pas un modèle contextuel.
+    \item \textbf{Pas de ML prédictif} : Les classifications de régime de marché et la détection d'anomalies reposent sur des règles fixes, pas sur des modèles entraînés sur données historiques.
+    \item \textbf{Pas d'authentification} : Le dashboard et l'API sont accessibles sans authentification (acceptable pour une démo, pas pour la production).
+\end{itemize}
+
+\subsection{Perspectives d'Amélioration}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Sentiment avancé} : Migration vers FinBERT ou CryptoBERT pour un scoring contextuel plus précis
+    \item \textbf{ML prédictif} : Classification multi-classe des régimes de marché via un modèle entraîné (Random Forest ou LSTM)
+    \item \textbf{Scalabilité} : Déploiement Kubernetes avec Kafka multi-broker et Airflow CeleryExecutor
+    \item \textbf{Alertes temps réel} : Notifications automatiques via Telegram/Discord lors des anomalies détectées
+    \item \textbf{Sources supplémentaires} : DEX (Uniswap), futures, options, et données on-chain (Etherscan)
+    \item \textbf{Data quality framework} : Intégration de Great Expectations pour des validations plus avancées
+\end{enumerate}
+
+% ============================================================
+%                      CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+CryptoPulse démontre la mise en œuvre d'un pipeline Data Engineering end-to-end complet, combinant ingestion batch et streaming, architecture Lakehouse, transformations métier documentées, et restitution en temps réel via dashboard et API REST. Le projet utilise \textbf{15+ technologies} cohérentes et justifiées, de l'ingestion (httpx, Kafka, PRAW) au serving (Streamlit, FastAPI, Grafana).
+
+\begin{infobox}[Récapitulatif des Exigences]
+\begin{tabular}{l c l}
+$\geq$ 2 sources distinctes & \textcolor{success}{\cmark} & 4 sources (CoinGecko, NewsAPI, Reddit, Binance) \\
+Ingestion planifiée & \textcolor{success}{\cmark} & Airflow (horaire, 6h, quotidien) \\
+Ingestion temps réel & \textcolor{success}{\cmark} & Kafka + Binance WebSocket \\
+Architecture data justifiée & \textcolor{success}{\cmark} & Lakehouse Medallion (MinIO + PostgreSQL) \\
+$\geq$ 3 transformations métier & \textcolor{success}{\cmark} & 5 transformations (OHLCV, Sentiment, Régime, Corrélation, Anomalies) \\
+Pipeline automatisé & \textcolor{success}{\cmark} & 3 DAGs Airflow + streaming continu \\
+Dashboard/API accessible & \textcolor{success}{\cmark} & Streamlit (4 pages) + FastAPI (7 endpoints) \\
+$\geq$ 3 technologies & \textcolor{success}{\cmark} & 15+ technologies justifiées \\
+$\geq$ 5 tests & \textcolor{success}{\cmark} & 11+ tests (unit + dbt + qualité données) \\
+Logs structurés + retry & \textcolor{success}{\cmark} & structlog JSON + backoff exponentiel + DLQ \\
+Docker reproductible & \textcolor{success}{\cmark} & 11 services, \texttt{docker compose up} \\
+README + diagramme & \textcolor{success}{\cmark} & README complet + diagramme d'architecture \\
+\end{tabular}
+\end{infobox}
+
+Le projet est entièrement containerisé et reproductible via \texttt{docker compose up -d -{}-build}. Le code source, la documentation et les instructions de déploiement sont disponibles sur le dépôt GitHub : \url{https://github.com/naimbenjedou/cryptopulse}.
+
+% ============================================================
+%                      ANNEXES
+% ============================================================
+\appendix
+\section{Schéma de Base de Données}
+
+\begin{table}[H]
+\centering
+\caption{Tables principales du schéma \texttt{warehouse}}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{>{\bfseries}l l l X}
+\toprule
+\textbf{Table} & \textbf{Type} & \textbf{Clé Primaire} & \textbf{Description} \\
+\midrule
+dim\_coins & Dimension & coin\_id & Métadonnées coins (symbole, nom, rang, catégorie) \\
+fact\_market\_hourly & Fact & (coin\_id, timestamp) & Snapshots horaires CoinGecko (prix, volume, market cap) \\
+fact\_trades\_1min & Fact & (pair, window\_start) & Bougies OHLCV 1-min Binance (VWAP, trade count) \\
+fact\_sentiment & Fact & (coin\_id, window\_start) & Sentiment agrégé par fenêtre 6h (VADER score) \\
+fact\_volume\_anomalies & Fact & id (SERIAL) & Spikes de volume $> 3\sigma$ (append-only) \\
+mart\_market\_regime & Mart (dbt) & (coin\_id, timestamp) & Classification Bull/Bear/Volatile/Sideways \\
+mart\_sentiment\_correlation & Mart (dbt) & (coin\_id, computed\_at) & Corrélation Pearson 7j + lags 6h/12h/24h \\
+mart\_dashboard & Mart (dbt) & (coin\_id, snapshot\_time) & Vue pré-calculée : prix + sentiment + régime + anomalies \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Technologies par Couche}
+
+\begin{table}[H]
+\centering
+\caption{Récapitulatif des 15+ technologies utilisées}
+\rowcolors{2}{primary!5}{white}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Couche} & \textbf{Technologie} & \textbf{Usage} \\
+\midrule
+Ingestion Batch & Python, httpx, PRAW & Clients HTTP async + Reddit API \\
+Ingestion Stream & Kafka 3.7 (KRaft), websockets & Broker + WebSocket Binance \\
+Stockage Lake & MinIO, PyArrow (Parquet) & S3-compatible, format colonnaire \\
+Stockage Warehouse & PostgreSQL 16, SQLAlchemy & Warehouse + ORM + pool \\
+Transformation & dbt-core 1.7, Pandas & SQL-first + Python \\
+NLP / Sentiment & VADER, NLTK & Scoring + lexique crypto custom \\
+Orchestration & Apache Airflow 2.9 & DAGs, TaskFlow API, LocalExecutor \\
+Dashboard & Streamlit 1.31, Plotly & Visualisation interactive temps réel \\
+API & FastAPI, Pydantic v2, asyncpg & REST API async + validation \\
+Monitoring & Prometheus, Grafana & Métriques + dashboards \\
+Logging & structlog & JSON structuré, correlation\_id \\
+Tests & pytest, pytest-cov, respx & Unit tests + couverture + mocks HTTP \\
+Infra & Docker, Docker Compose & 11 containers, reproductible \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

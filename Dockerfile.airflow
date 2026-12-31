@@ -1,0 +1,41 @@
+# =============================================================================
+# Dockerfile.airflow — Custom Airflow image with project dependencies
+# =============================================================================
+# Based on the official Airflow image with additional Python packages for
+# CoinGecko ingestion, MinIO access, dbt, and sentiment analysis.
+# =============================================================================
+
+FROM apache/airflow:2.9.0-python3.11
+
+USER root
+
+# Install system dependencies for psycopg2 and confluent-kafka
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        gcc \
+        libpq-dev \
+        git \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+# Install Python dependencies
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir \
+    apache-airflow-providers-postgres==5.10.0 \
+    dbt-core==1.7.8 \
+    dbt-postgres==1.7.8 \
+    && pip install --no-cache-dir -r /tmp/requirements.txt
+
+# Copy project source code
+COPY --chown=airflow:root ingestion/ /opt/airflow/ingestion/
+COPY --chown=airflow:root storage/ /opt/airflow/storage/
+COPY --chown=airflow:root scripts/ /opt/airflow/scripts/
+COPY --chown=airflow:root dbt_cryptopulse/ /opt/airflow/dbt_cryptopulse/
+
+# Copy DAGs
+COPY --chown=airflow:root airflow/dags/ /opt/airflow/dags/
+COPY --chown=airflow:root airflow/plugins/ /opt/airflow/plugins/
+
+# Set PYTHONPATH so DAGs can import project modules
+ENV PYTHONPATH="/opt/airflow:${PYTHONPATH}"
