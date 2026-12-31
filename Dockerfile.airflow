@@ -5,7 +5,7 @@
 # CoinGecko ingestion, MinIO access, dbt, and sentiment analysis.
 # =============================================================================
 
-FROM apache/airflow:2.9.0-python3.11
+FROM apache/airflow:2.10.4-python3.11
 
 USER root
 
@@ -19,13 +19,19 @@ RUN apt-get update && \
 
 USER airflow
 
-# Install Python dependencies
-COPY requirements.txt /tmp/requirements.txt
+# Install Airflow providers, dbt, and project dependencies
 RUN pip install --no-cache-dir \
-    apache-airflow-providers-postgres==5.10.0 \
+    apache-airflow-providers-postgres==5.13.1 \
+    httpx==0.28.1 \
+    minio==7.2.20 \
+    pandas==2.2.3 \
+    pyarrow==18.1.0 \
+    psycopg2-binary==2.9.10 \
+    nltk==3.9.1 \
+    vaderSentiment==3.3.2 \
+    structlog==25.2.0 \
     dbt-core==1.7.8 \
-    dbt-postgres==1.7.8 \
-    && pip install --no-cache-dir -r /tmp/requirements.txt
+    dbt-postgres==1.7.8
 
 # Copy project source code
 COPY --chown=airflow:root ingestion/ /opt/airflow/ingestion/

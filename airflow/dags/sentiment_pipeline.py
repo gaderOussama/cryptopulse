@@ -1,7 +1,7 @@
 """
 Airflow DAG: sentiment_pipeline
 
-Runs every 6 hours to fetch news (NewsAPI) and Reddit posts,
+Runs every 6 hours to fetch news (NewsAPI) and Google News RSS,
 score sentiment via VADER, and load into PostgreSQL.
 
 Schedule: Every 6 hours (0 */6 * * *)
@@ -21,7 +21,7 @@ from airflow.decorators import dag, task
 from sqlalchemy import text
 
 from ingestion.newsapi import NewsAPIClient, parse_news_articles
-from ingestion.reddit import RedditClient
+from ingestion.google_news import GoogleNewsClient, parse_google_news_articles
 from ingestion.sentiment import score_batch
 from ingestion.utils import configure_logging
 from storage.minio_client import (
@@ -48,15 +48,15 @@ default_args = {
     schedule="0 */6 * * *",
     start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
     catchup=False,
-    tags=["ingestion", "sentiment", "newsapi", "reddit"],
-    description="6-hourly news and Reddit sentiment ingestion",
+    tags=["ingestion", "sentiment", "newsapi", "google_news"],
+    description="6-hourly news and Google News sentiment ingestion",
     max_active_runs=1,
 )
 def sentiment_pipeline():
     """
     Sentiment pipeline:
     1. Fetch news articles from NewsAPI
-    2. Fetch posts from Reddit
+    2. Fetch articles from Google News RSS
     3. Score sentiment via VADER
     4. Upload bronze + silver to MinIO
     5. Load aggregated sentiment into PostgreSQL
@@ -76,11 +76,16 @@ def sentiment_pipeline():
         return parse_news_articles(raw_articles)
 
     @task(retries=3, retry_delay=timedelta(minutes=2))
-    def fetch_reddit() -> list[dict[str, Any]]:
-        """Fetch crypto posts from Reddit."""
+    def fetch_google_news() -> list[dict[str, Any]]:
+        """Fetch crypto news from Google News RSS (no API key required)."""
         configure_logging("airflow")
-        client = RedditClient()
-        return client.fetch_posts()
+
+        async def _fetch() -> list[dict[str, Any]]:
+            async with GoogleNewsClient() as client:
+                return await client.fetch_crypto_news()
+
+        raw_articles = asyncio.run(_fetch())
+        return parse_google_news_articles(raw_articles)
 
     @task()
     def score_sentiment(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -139,15 +144,15 @@ def sentiment_pipeline():
     @task()
     def load_sentiment_to_postgres(
         news_scored: list[dict[str, Any]],
-        reddit_scored: list[dict[str, Any]],
+        google_news_scored: list[dict[str, Any]],
     ) -> int:
         """
         Aggregate sentiment per coin per window and load into fact_sentiment.
 
-        Weighting: News articles from major outlets get weight 2, Reddit posts get weight 1.
+        Weighting: NewsAPI articles get weight 2, Google News get weight 1.5.
         """
         configure_logging("airflow")
-        all_items = news_scored + reddit_scored
+        all_items = news_scored + google_news_scored
 
         if not all_items:
             return 0
@@ -166,7 +171,8 @@ def sentiment_pipeline():
                 mentions = ["market"]
 
             source_type = item.get("source_type", "unknown")
-            weight = 2.0 if source_type == "newsapi" else 1.0
+            # NewsAPI gets higher weight, Google News slightly lower
+            weight = 2.0 if source_type == "newsapi" else 1.5
             compound = item.get("sentiment_compound", 0.0)
 
             for coin_id in mentions:
@@ -175,7 +181,7 @@ def sentiment_pipeline():
                         "weighted_sum": 0.0,
                         "weight_total": 0.0,
                         "article_count": 0,
-                        "reddit_count": 0,
+                        "google_news_count": 0,
                         "sources": [],
                     }
 
@@ -185,7 +191,7 @@ def sentiment_pipeline():
                 if source_type == "newsapi":
                     entry["article_count"] += 1
                 else:
-                    entry["reddit_count"] += 1
+                    entry["google_news_count"] += 1
                 entry["sources"].append(item.get("source_name", ""))
 
         # Write to PostgreSQL
@@ -209,14 +215,14 @@ def sentiment_pipeline():
                     text("""
                         INSERT INTO warehouse.fact_sentiment
                             (coin_id, window_start, avg_sentiment, article_count,
-                             reddit_count, dominant_source)
+                             google_news_count, dominant_source)
                         VALUES
                             (:coin_id, :window_start, :avg_sentiment, :article_count,
-                             :reddit_count, :dominant_source)
+                             :google_news_count, :dominant_source)
                         ON CONFLICT (coin_id, window_start) DO UPDATE SET
                             avg_sentiment = EXCLUDED.avg_sentiment,
                             article_count = EXCLUDED.article_count,
-                            reddit_count = EXCLUDED.reddit_count,
+                            google_news_count = EXCLUDED.google_news_count,
                             dominant_source = EXCLUDED.dominant_source
                     """),
                     {
@@ -224,7 +230,7 @@ def sentiment_pipeline():
                         "window_start": window_start,
                         "avg_sentiment": round(avg_sentiment, 4),
                         "article_count": agg["article_count"],
-                        "reddit_count": agg["reddit_count"],
+                        "google_news_count": agg["google_news_count"],
                         "dominant_source": dominant_source,
                     },
                 )
@@ -257,21 +263,21 @@ def sentiment_pipeline():
 
     # DAG flow
     news_raw = fetch_newsapi()
-    reddit_raw = fetch_reddit()
+    google_news_raw = fetch_google_news()
 
     news_scored = score_sentiment.override(task_id="score_news_sentiment")(news_raw)
-    reddit_scored = score_sentiment.override(task_id="score_reddit_sentiment")(reddit_raw)
+    google_news_scored = score_sentiment.override(task_id="score_google_news_sentiment")(google_news_raw)
 
     # Bronze uploads (parallel)
     news_bronze = upload_bronze.override(task_id="upload_news_bronze")(news_scored, "newsapi")
-    reddit_bronze = upload_bronze.override(task_id="upload_reddit_bronze")(reddit_scored, "reddit")
+    google_news_bronze = upload_bronze.override(task_id="upload_google_news_bronze")(google_news_scored, "google_news")
 
     # Silver uploads (parallel)
     news_silver = clean_to_silver.override(task_id="clean_news_silver")(news_scored, "newsapi")
-    reddit_silver = clean_to_silver.override(task_id="clean_reddit_silver")(reddit_scored, "reddit")
+    google_news_silver = clean_to_silver.override(task_id="clean_google_news_silver")(google_news_scored, "google_news")
 
     # Load aggregated sentiment to PostgreSQL
-    rows = load_sentiment_to_postgres(news_scored, reddit_scored)
+    rows = load_sentiment_to_postgres(news_scored, google_news_scored)
 
     # Run dbt after postgres load
     dbt_result = run_dbt_sentiment_marts(rows)

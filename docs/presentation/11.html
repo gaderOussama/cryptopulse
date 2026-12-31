@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Key Design Decisions - CryptoPulse</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #fff;
+    overflow: hidden
+    }
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column
+    }
+.text-primary-blue {
+    color: #06C
+    }
+.text-light-blue {
+    color: #4A90E2
+    }
+.text-primary-green {
+    color: #00B894
+    }
+.text-accent-orange {
+    color: #FF8C42
+    }
+.text-dark-blue {
+    color: #036
+    }
+.bg-primary-blue {
+    background-color: #06C
+    }
+.bg-primary-green {
+    background-color: #00B894
+    }
+.bg-accent-orange {
+    background-color: #FF8C42
+    }
+.bg-light-blue {
+    background-color: #4A90E2
+    }
+.bg-dark-blue {
+    background-color: #036
+    }
+.bg-blue-50 {
+    background-color: #eff6ff
+    }
+.bg-green-50 {
+    background-color: #f0fdf4
+    }
+.bg-orange-50 {
+    background-color: #fff7ed
+    }
+.bg-gray-50 {
+    background-color: #f8fafc
+    }
+.advantage-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100%
+    }
+.advantage-card:hover {
+    transform: translatey(-4px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+    border-color: transparent
+    }
+.icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease
+    }
+.advantage-card:hover .icon-circle {
+    transform: scale(1.05) rotate(3deg)
+    }
+.border-t-4-blue {
+    border-top: 4px solid #06C
+    }
+.border-t-4-green {
+    border-top: 4px solid #00B894
+    }
+.border-t-4-orange {
+    border-top: 4px solid #FF8C42
+    }
+.border-t-4-lightblue {
+    border-top: 4px solid #4A90E2
+    }
+.border-t-4-dark {
+    border-top: 4px solid #036
+    }
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed #f1f5f9
+    }
+.bg-grid-dots {
+    background-color: #fff;
+    background-image: radial-gradient(#e2e8f0 1.5px, transparent 1.5px);
+    background-size: 24px 24px
+    }</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="absolute inset-0 bg-grid-dots z-0 opacity-50"></div>
+<div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-bl-full opacity-60 z-0"></div>
+<div class="absolute bottom-0 left-0 w-80 h-32 bg-green-50 rounded-tr-full opacity-40 z-0"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-10 pb-6">
+<div class="flex items-center gap-4 mb-2">
+<div class="h-1 w-12 bg-accent-orange"></div>
+<h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">Architectural Choices</h2>
+</div>
+<h1 class="text-4xl font-extrabold text-dark-blue">
+            Key Design <span class="text-accent-orange">Decisions</span>
+</h1>
+<p class="text-lg text-gray-500 mt-2 max-w-3xl">
+            Strategic technology selections balancing performance, cost, and maintainability.
+        </p>
+</div>
+<!-- Main Content Grid -->
+<div class="relative z-10 px-16 pb-12 flex-1">
+<div class="grid grid-cols-3 grid-rows-2 gap-6 h-full">
+<!-- Card 1: PostgreSQL (Blue) -->
+<div class="advantage-card border-t-4-blue group">
+<div class="icon-circle bg-blue-50 text-primary-blue">
+<i class="fas fa-database"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">PostgreSQL over DuckDB</h3>
+<p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    Enables concurrent reads from dashboard, API, and dbt simultaneously. Better suited for live query workloads.
+                </p>
+<div class="feature-item">
+<i class="fas fa-check-circle text-primary-blue text-xs"></i>
+<span>Concurrent access support</span>
+</div>
+</div>
+<!-- Card 2: Kafka (Green) -->
+<div class="advantage-card border-t-4-green group">
+<div class="icon-circle bg-green-50 text-primary-green">
+<i class="fas fa-stream"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Kafka for Decoupling</h3>
+<p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    Producer and consumer run independently with buffering for slow consumers and message replay capability.
+                </p>
+<div class="feature-item">
+<i class="fas fa-check-circle text-primary-green text-xs"></i>
+<span>Independent scaling & fault tolerance</span>
+</div>
+</div>
+<!-- Card 3: MinIO (Dark Blue) -->
+<div class="advantage-card border-t-4-dark group">
+<div class="icon-circle bg-gray-50 text-dark-blue">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">MinIO for S3 API</h3>
+<p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    Enforces S3 API discipline, provides web UI for browsing data, enables trivial migration to AWS S3 later.
+                </p>
+<div class="feature-item">
+<i class="fas fa-check-circle text-dark-blue text-xs"></i>
+<span>Cloud-agnostic storage standard</span>
+</div>
+</div>
+<!-- Card 4: dbt (Light Blue) -->
+<div class="advantage-card border-t-4-lightblue group">
+<div class="icon-circle bg-blue-50 text-light-blue">
+<i class="fas fa-code"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">dbt for Transforms</h3>
+<p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    SQL-first approach is more readable, with built-in testing, documentation, and version-controlled models.
+                </p>
+<div class="feature-item">
+<i class="fas fa-check-circle text-light-blue text-xs"></i>
+<span>SQL readability & testability</span>
+</div>
+</div>
+<!-- Card 5: VADER (Orange) -->
+<div class="advantage-card border-t-4-orange group">
+<div class="icon-circle bg-orange-50 text-accent-orange">
+<i class="fas fa-brain"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">VADER over LLM</h3>
+<p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    Zero API cost, processes thousands of texts per second, deterministic results, sufficient for sentiment analysis.
+                </p>
+<div class="feature-item">
+<i class="fas fa-check-circle text-accent-orange text-xs"></i>
+<span>Fast, free, deterministic analysis</span>
+</div>
+</div>
+<!-- Card 6: Medallion Architecture (Green) -->
+<div class="advantage-card border-t-4-green group">
+<div class="icon-circle bg-green-50 text-primary-green">
+<i class="fas fa-layer-group"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Medallion Architecture</h3>
+<p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    Clear lineage through bronze/silver/gold layers, easy debugging, reprocessing support, progressive data refinement.
+                </p>
+<div class="feature-item">
+<i class="fas fa-check-circle text-primary-green text-xs"></i>
+<span>Clear data lineage & reliability</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

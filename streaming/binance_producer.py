@@ -96,12 +96,12 @@ class BinanceProducer:
 
     async def _connect_and_consume(self) -> None:
         """Connect to Binance WebSocket and produce messages to Kafka."""
-        import websockets
+        from websockets.asyncio.client import connect
 
         ws_url = self._build_ws_url()
         logger.info("binance_ws_connecting", url=ws_url, pairs=self._pairs)
 
-        async with websockets.connect(
+        async with connect(
             ws_url,
             ping_interval=20,
             ping_timeout=10,

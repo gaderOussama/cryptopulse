@@ -13,7 +13,7 @@ import streamlit.components.v1 as components
 st.set_page_config(page_title="Pipeline Health - CryptoPulse", layout="wide")
 st.title("Pipeline Health")
 
-GRAFANA_URL = os.environ.get("GRAFANA_URL", "http://localhost:3000")
+GRAFANA_URL = os.environ.get("GRAFANA_URL", "http://localhost:3001")
 
 st.markdown("""
 This page displays pipeline health metrics from Grafana.

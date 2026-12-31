@@ -19,7 +19,7 @@ services:
     image: postgres:16-alpine
     container_name: cryptopulse-postgres
     ports:
-      - "5432:5432"
+      - "5433:5432"
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-cryptopulse}
       POSTGRES_USER: ${POSTGRES_USER:-cryptopulse}
@@ -61,8 +61,9 @@ services:
     restart: unless-stopped
 
   kafka:
-    image: apache/kafka:3.7.0
+    image: apache/kafka:4.1.1
     container_name: cryptopulse-kafka
+    user: root # Fix volume permission issues on Windows
     ports:
       - "9092:9092"
     environment:
@@ -99,7 +100,7 @@ services:
       interval: 10s
       timeout: 10s
       retries: 10
-      start_period: 30s
+      start_period: 45s
     mem_limit: 512m
     restart: unless-stopped
 
@@ -161,17 +162,17 @@ services:
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-your_fernet_key_here}
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
     entrypoint: /bin/bash
-    command: >
-      -c "
-        airflow db migrate &&
-        airflow users create
-          --username ${AIRFLOW_ADMIN_USER:-admin}
-          --password ${AIRFLOW_ADMIN_PASSWORD:-admin}
-          --firstname Admin
-          --lastname User
-          --role Admin
+    command:
+      - -c
+      - |
+        airflow db migrate && \
+        airflow users create \
+          --username $${AIRFLOW_ADMIN_USER:-admin} \
+          --password $${AIRFLOW_ADMIN_PASSWORD:-admin} \
+          --firstname Admin \
+          --lastname User \
+          --role Admin \
           --email admin@cryptopulse.local || true
-      "
     restart: "no"
 
   airflow-webserver:
@@ -219,7 +220,7 @@ services:
       timeout: 10s
       retries: 5
       start_period: 60s
-    mem_limit: 512m
+    mem_limit: 1024m
     restart: unless-stopped
 
   airflow-scheduler:
@@ -238,6 +239,7 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-cryptopulse}:${POSTGRES_PASSWORD:-changeme_postgres_password}@postgres:5432/${POSTGRES_DB:-cryptopulse}?options=-csearch_path%3Dairflow
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-your_fernet_key_here}
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW__WEBSERVER__SECRET_KEY:-your_webserver_secret_key_here}
       AIRFLOW__CORE__PARALLELISM: "4"
       AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "4"
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
@@ -259,7 +261,7 @@ services:
       COINGECKO_API_KEY: ${COINGECKO_API_KEY:-}
       TRACKED_COINS: ${TRACKED_COINS:-bitcoin,ethereum,solana,binancecoin,ripple,cardano,dogecoin,avalanche-2,polkadot,chainlink}
     command: airflow scheduler
-    mem_limit: 384m
+    mem_limit: 1024m
     restart: unless-stopped
 
   # ===========================================================================
@@ -384,7 +386,7 @@ services:
     image: grafana/grafana:latest
     container_name: cryptopulse-grafana
     ports:
-      - "3000:3000"
+      - "3001:3000"
     depends_on:
       - prometheus
     environment:

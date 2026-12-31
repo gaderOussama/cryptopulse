@@ -19,7 +19,7 @@ from typing import Any
 
 import structlog
 
-from ingestion.coingecko import CoinGeckoClient
+from ingestion.coingecko import CoinGeckoClient, extract_dim_coins, parse_market_data
 from ingestion.utils import configure_logging, get_tracked_coins
 from storage.minio_client import create_minio_client, upload_bronze_json
 from storage.postgres_client import create_engine_with_pool
@@ -78,6 +78,33 @@ async def backfill(days: int = 7) -> None:
     total_records = 0
 
     async with CoinGeckoClient() as client:
+        # Populate dim_coins from current market data (one API call)
+        try:
+            market_data = await client.fetch_markets(coins)
+            records_for_dim = parse_market_data(market_data)
+            dim_records = extract_dim_coins(records_for_dim)
+
+            with engine.begin() as conn:
+                for dim in dim_records:
+                    conn.execute(
+                        text("""
+                            INSERT INTO warehouse.dim_coins
+                                (coin_id, symbol, name, market_cap_rank, updated_at)
+                            VALUES
+                                (:coin_id, :symbol, :name, :market_cap_rank, NOW())
+                            ON CONFLICT (coin_id) DO UPDATE SET
+                                symbol = EXCLUDED.symbol,
+                                name = EXCLUDED.name,
+                                market_cap_rank = EXCLUDED.market_cap_rank,
+                                updated_at = NOW()
+                        """),
+                        dim,
+                    )
+
+            logger.info("dim_coins_populated", count=len(dim_records))
+        except Exception as e:
+            logger.error("dim_coins_population_failed", error=str(e))
+
         for i, coin_id in enumerate(coins):
             logger.info(
                 "backfill_coin",

@@ -61,8 +61,8 @@ TRADES_1MIN_SCHEMA = pa.schema(
 
 SENTIMENT_SCHEMA = pa.schema(
     [
-        pa.field("source_type", pa.string(), nullable=False),  # "newsapi" or "reddit"
-        pa.field("source_name", pa.string(), nullable=True),   # outlet name or subreddit
+        pa.field("source_type", pa.string(), nullable=False),  # "newsapi" or "google_news"
+        pa.field("source_name", pa.string(), nullable=True),   # outlet name or source
         pa.field("title", pa.string(), nullable=False),
         pa.field("content", pa.string(), nullable=True),
         pa.field("url", pa.string(), nullable=True),
@@ -77,7 +77,7 @@ SENTIMENT_SCHEMA = pa.schema(
         pa.field("coin_mentions", pa.list_(pa.string()), nullable=True),
     ],
     metadata={
-        b"source": b"newsapi_reddit",
+        b"source": b"newsapi_google_news",
         b"layer": b"silver",
         b"version": b"1",
     },
@@ -112,9 +112,31 @@ def validate_table(table: pa.Table, schema: pa.Schema) -> pa.Table:
     """
     Validate and cast a PyArrow table against a schema.
 
+    Handles column reordering (dict insertion order may differ from schema)
+    and all-null columns (pa.null() type) before casting.
+
     Raises pa.ArrowInvalid if the table cannot be cast to the target schema.
     Returns the cast table on success.
     """
+    # Reorder columns to match schema field order.
+    # DataFrame column order depends on dict insertion order, which may not
+    # match the schema (e.g. sentiment scores appended after upvotes/coin_mentions).
+    schema_names = [field.name for field in schema]
+    if table.column_names != schema_names:
+        if set(table.column_names) == set(schema_names):
+            table = table.select(schema_names)
+
+    # Replace null-typed columns with properly typed null arrays.
+    # This happens when pandas columns are all-None (e.g. upvotes for news articles),
+    # producing pa.null() type that can't be cast to int64/float64/etc.
+    for field in schema:
+        if field.name in table.column_names:
+            col_type = table.schema.field(field.name).type
+            if col_type == pa.null():
+                null_array = pa.nulls(len(table), type=field.type)
+                col_index = table.column_names.index(field.name)
+                table = table.set_column(col_index, field, null_array)
+
     try:
         return table.cast(schema)
     except (pa.ArrowInvalid, pa.ArrowNotImplementedError) as e:

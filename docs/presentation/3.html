@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Technology Stack Architecture - CryptoPulse</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #fff;
+    overflow: hidden
+    }
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column
+    }
+.text-primary-blue {
+    color: #06C
+    }
+.text-light-blue {
+    color: #4A90E2
+    }
+.text-primary-green {
+    color: #00B894
+    }
+.text-accent-orange {
+    color: #FF8C42
+    }
+.text-dark-blue {
+    color: #036
+    }
+.text-gray-custom {
+    color: #475569
+    }
+.bg-primary-blue {
+    background-color: #06C
+    }
+.bg-primary-green {
+    background-color: #00B894
+    }
+.bg-accent-orange {
+    background-color: #FF8C42
+    }
+.bg-light-blue {
+    background-color: #4A90E2
+    }
+.bg-blue-50 {
+    background-color: #eff6ff
+    }
+.bg-green-50 {
+    background-color: #f0fdf4
+    }
+.bg-orange-50 {
+    background-color: #fff7ed
+    }
+.bg-gray-50 {
+    background-color: #f8fafc
+    }
+.border-primary-blue {
+    border-color: #06C
+    }
+.border-primary-green {
+    border-color: #00B894
+    }
+.border-accent-orange {
+    border-color: #FF8C42
+    }
+.arch-box {
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    position: relative
+    }
+.arch-box:hover {
+    transform: translatey(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08)
+    }
+.pillar-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg)
+    }
+.arch-grid {
+    display: grid;
+    grid-template-columns: 120px 60px 50px 1fr 50px 60px 120px;
+    grid-template-rows: auto;
+    gap: 10px;
+    height: 100%;
+    align-items: stretch
+    }
+.stack-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    justify-content: space-between
+    }
+.dotted-bg {
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px
+    }</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="px-16 pt-10 pb-4 relative z-10 bg-white">
+<div class="flex items-center gap-4 mb-2">
+<div class="h-1 w-12 bg-primary-green"></div>
+<h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">Technical Infrastructure</h2>
+</div>
+<h1 class="text-4xl font-extrabold text-dark-blue">
+            Technology Stack <span class="text-primary-blue">Architecture</span>
+</h1>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 px-16 pb-12 pt-4 relative z-0">
+<!-- Background Grid -->
+<div class="absolute inset-0 z-[-1] dotted-bg opacity-30 mx-16 mb-12 mt-4 rounded-xl"></div>
+<div class="arch-grid h-full relative">
+<!-- COLUMN 1: SOURCES -->
+<div class="flex flex-col justify-center gap-4 py-8">
+<div class="text-xs font-bold text-gray-400 uppercase text-center mb-2">Data Sources</div>
+<div class="arch-box bg-gray-50 border border-gray-200 items-center">
+<i class="fas fa-chart-line text-primary-blue text-xl mb-1"></i>
+<p class="text-xs font-bold text-gray-600">CoinGecko</p>
+</div>
+<div class="arch-box bg-gray-50 border border-gray-200 items-center">
+<i class="fas fa-newspaper text-primary-green text-xl mb-1"></i>
+<p class="text-xs font-bold text-gray-600">NewsAPI</p>
+</div>
+<div class="arch-box bg-gray-50 border border-gray-200 items-center">
+<i class="fas fa-exchange-alt text-accent-orange text-xl mb-1"></i>
+<p class="text-xs font-bold text-gray-600">Binance WS</p>
+</div>
+<div class="arch-box bg-gray-50 border border-gray-200 items-center">
+<i class="fas fa-reddit text-light-blue text-xl mb-1"></i>
+<p class="text-xs font-bold text-gray-600">Reddit</p>
+</div>
+</div>
+<!-- Arrow -->
+<div class="flex items-center justify-center relative">
+<div class="w-full h-0.5 bg-gray-300 relative">
+<div class="absolute right-0 top-1/2 transform -translate-y-1/2 -mt-[5px] w-3 h-3 border-t-2 border-r-2 border-gray-300 rotate-45"></div>
+</div>
+</div>
+<!-- COLUMN 2: LEFT PILLAR (Governance) -->
+<div class="py-4">
+<div class="h-full w-full bg-blue-50 border-2 border-blue-100 rounded-lg flex flex-col items-center justify-center py-4 relative shadow-sm">
+<div class="pillar-text text-primary-blue font-bold tracking-wider text-sm whitespace-nowrap mb-4">GOVERNANCE &amp; SECURITY</div>
+<div class="flex flex-col gap-6 mt-4 items-center w-full">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-blue" title="Catalog">
+<i class="fas fa-book"></i>
+</div>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-blue" title="Quality">
+<i class="fas fa-check-double"></i>
+</div>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-blue" title="Lineage">
+<i class="fas fa-project-diagram"></i>
+</div>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-blue" title="Security">
+<i class="fas fa-lock"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN 3: MAIN STACK -->
+<div class="stack-container py-4 relative">
+<!-- Layer 4: Serving -->
+<div class="flex-1 bg-white border-l-4 border-accent-orange rounded-r-lg shadow-sm p-4 flex flex-col justify-center relative">
+<div class="absolute -left-3 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full border border-gray-200 z-10">
+<i class="fas fa-layer-group text-accent-orange text-xs"></i>
+</div>
+<p class="text-xs font-bold text-accent-orange uppercase mb-2">Layer 4: Consumption &amp; Serving</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-orange-50 p-2 rounded border border-orange-100 flex items-center gap-2">
+<i class="fas fa-cubes text-accent-orange"></i>
+<div>
+<p class="text-xs font-bold text-gray-700">Semantic Layer</p>
+<p class="text-[10px] text-gray-500">Metrics Store</p>
+</div>
+</div>
+<div class="bg-orange-50 p-2 rounded border border-orange-100 flex items-center gap-2">
+<i class="fas fa-network-wired text-accent-orange"></i>
+<div>
+<p class="text-xs font-bold text-gray-700">Data APIs</p>
+<p class="text-[10px] text-gray-500">High Concurrency</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Arrow Down -->
+<div class="h-4 flex justify-center items-center"><i class="fas fa-arrow-up text-gray-300 text-xs"></i></div>
+<!-- Layer 3: Processing -->
+<div class="flex-1 bg-white border-l-4 border-primary-green rounded-r-lg shadow-sm p-4 flex flex-col justify-center relative">
+<div class="absolute -left-3 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full border border-gray-200 z-10">
+<i class="fas fa-cogs text-primary-green text-xs"></i>
+</div>
+<p class="text-xs font-bold text-primary-green uppercase mb-2">Layer 3: Processing &amp; Transformation</p>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-green-50 p-2 rounded border border-green-100 text-center">
+<p class="text-xs font-bold text-gray-700">Spark / Flink</p>
+<p class="text-[10px] text-gray-500">ETL/ELT</p>
+</div>
+<div class="bg-green-50 p-2 rounded border border-green-100 text-center">
+<p class="text-xs font-bold text-gray-700">SQL Engine</p>
+<p class="text-[10px] text-gray-500">Ad-hoc</p>
+</div>
+<div class="bg-green-50 p-2 rounded border border-green-100 text-center">
+<p class="text-xs font-bold text-gray-700">Stream Proc.</p>
+<p class="text-[10px] text-gray-500">Real-time</p>
+</div>
+</div>
+</div>
+<!-- Arrow Down -->
+<div class="h-4 flex justify-center items-center"><i class="fas fa-arrow-up text-gray-300 text-xs"></i></div>
+<!-- Layer 2: Storage -->
+<div class="flex-1 bg-white border-l-4 border-primary-blue rounded-r-lg shadow-sm p-4 flex flex-col justify-center relative">
+<div class="absolute -left-3 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full border border-gray-200 z-10">
+<i class="fas fa-hdd text-primary-blue text-xs"></i>
+</div>
+<p class="text-xs font-bold text-primary-blue uppercase mb-2">Layer 2: Storage (Lakehouse)</p>
+<div class="flex gap-4">
+<div class="flex-1 bg-blue-50 p-2 rounded border border-blue-100 flex items-center justify-center gap-3">
+<i class="fas fa-table text-primary-blue text-lg"></i>
+<div class="text-left">
+<p class="text-xs font-bold text-gray-700">Open Formats</p>
+<p class="text-[10px] text-gray-500">Delta / Iceberg / Hudi</p>
+</div>
+</div>
+<div class="flex-1 bg-blue-50 p-2 rounded border border-blue-100 flex items-center justify-center gap-3">
+<i class="fas fa-cloud-upload-alt text-primary-blue text-lg"></i>
+<div class="text-left">
+<p class="text-xs font-bold text-gray-700">Object Storage</p>
+<p class="text-[10px] text-gray-500">MinIO / S3</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Arrow Down -->
+<div class="h-4 flex justify-center items-center"><i class="fas fa-arrow-up text-gray-300 text-xs"></i></div>
+<!-- Layer 1: Ingestion -->
+<div class="flex-1 bg-white border-l-4 border-light-blue rounded-r-lg shadow-sm p-4 flex flex-col justify-center relative">
+<div class="absolute -left-3 top-1/2 transform -translate-y-1/2 bg-white p-1 rounded-full border border-gray-200 z-10">
+<i class="fas fa-filter text-light-blue text-xs"></i>
+</div>
+<p class="text-xs font-bold text-light-blue uppercase mb-2">Layer 1: Ingestion</p>
+<div class="grid grid-cols-3 gap-3">
+<div class="text-center p-1">
+<div class="w-8 h-8 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-1 text-light-blue"><i class="fas fa-stream"></i></div>
+<p class="text-[10px] font-bold text-gray-600">Kafka</p>
+</div>
+<div class="text-center p-1">
+<div class="w-8 h-8 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-1 text-light-blue"><i class="fas fa-plug"></i></div>
+<p class="text-[10px] font-bold text-gray-600">Connectors</p>
+</div>
+<div class="text-center p-1">
+<div class="w-8 h-8 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-1 text-light-blue"><i class="fas fa-sync"></i></div>
+<p class="text-[10px] font-bold text-gray-600">CDC</p>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN 4: RIGHT PILLAR (MLOps & Observability) -->
+<div class="py-4">
+<div class="h-full w-full bg-green-50 border-2 border-green-100 rounded-lg flex flex-col items-center justify-center py-4 relative shadow-sm">
+<div class="pillar-text text-primary-green font-bold tracking-wider text-sm whitespace-nowrap mb-4">OBSERVABILITY &amp; MLOPS</div>
+<div class="flex flex-col gap-6 mt-4 items-center w-full">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-green" title="Monitoring">
+<i class="fas fa-tachometer-alt"></i>
+</div>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-green" title="FinOps">
+<i class="fas fa-coins"></i>
+</div>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-green" title="Model Registry">
+<i class="fas fa-archive"></i>
+</div>
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm text-primary-green" title="CI/CD">
+<i class="fas fa-code-branch"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Arrow -->
+<div class="flex items-center justify-center relative">
+<div class="w-full h-0.5 bg-gray-300 relative">
+<div class="absolute right-0 top-1/2 transform -translate-y-1/2 -mt-[5px] w-3 h-3 border-t-2 border-r-2 border-gray-300 rotate-45"></div>
+</div>
+</div>
+<!-- COLUMN 5: CONSUMERS -->
+<div class="flex flex-col justify-center gap-4 py-8">
+<div class="text-xs font-bold text-gray-400 uppercase text-center mb-2">Value Delivery</div>
+<div class="arch-box bg-white border-l-4 border-primary-blue shadow-md items-center h-20 justify-center">
+<i class="fas fa-chart-pie text-primary-blue text-xl mb-1"></i>
+<p class="text-xs font-bold text-gray-800">BI Dashboard</p>
+</div>
+<div class="arch-box bg-white border-l-4 border-primary-green shadow-md items-center h-20 justify-center">
+<i class="fas fa-robot text-primary-green text-xl mb-1"></i>
+<p class="text-xs font-bold text-gray-800">ML Models</p>
+</div>
+<div class="arch-box bg-white border-l-4 border-accent-orange shadow-md items-center h-20 justify-center">
+<i class="fas fa-exchange-alt text-accent-orange text-xl mb-1"></i>
+<p class="text-xs font-bold text-gray-800">Alerts</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

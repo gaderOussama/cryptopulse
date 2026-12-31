@@ -42,7 +42,7 @@ class SentimentRecord(BaseModel):
     window_start: datetime
     avg_sentiment: float
     article_count: int
-    reddit_count: int
+    google_news_count: int
     dominant_source: Optional[str] = None
 
 

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>What is CryptoPulse? - Project Overview</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #fff;
+    overflow: hidden
+    }
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column
+    }
+.text-primary-blue {
+    color: #06C
+    }
+.text-light-blue {
+    color: #4A90E2
+    }
+.text-primary-green {
+    color: #00B894
+    }
+.text-accent-orange {
+    color: #FF8C42
+    }
+.text-dark-blue {
+    color: #036
+    }
+.text-gray-custom {
+    color: #475569
+    }
+.bg-primary-blue {
+    background-color: #06C
+    }
+.bg-primary-green {
+    background-color: #00B894
+    }
+.bg-accent-orange {
+    background-color: #FF8C42
+    }
+.bg-light-blue-10 {
+    background-color: #e6f0fa
+    }
+.bg-green-10 {
+    background-color: #e6f8f4
+    }
+.bg-orange-10 {
+    background-color: #fff3e6
+    }
+.border-l-thick {
+    border-left: 6px solid
+    }
+.stat-card {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s
+    }
+.content-wrapper {
+    display: flex;
+    flex: 1;
+    padding: 40px 60px;
+    gap: 40px
+    }
+.left-panel {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between
+    }
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #fafbfc;
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid #eef2f6
+    }
+.decorative-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px
+    }</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-blue-50 rounded-bl-full -z-10 opacity-50"></div>
+<div class="absolute bottom-0 left-0 w-40 h-40 bg-green-50 rounded-tr-full -z-10 opacity-50"></div>
+<!-- Header -->
+<div class="px-16 pt-10 pb-4">
+<div class="flex items-center gap-4 mb-2">
+<div class="h-1 w-12 bg-accent-orange"></div>
+<h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">Platform Overview</h2>
+</div>
+<h1 class="text-4xl font-extrabold text-dark-blue">
+                What is <span class="text-primary-blue">CryptoPulse</span>?
+</h1>
+</div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Left Panel: Description & Data Paths -->
+<div class="left-panel">
+<div class="space-y-6">
+<p class="text-gray-600 leading-relaxed text-lg">
+                        End-to-end data engineering platform answering: <span class="font-bold text-primary-blue">"What is the market doing now, why is it moving, what patterns emerge?"</span>
+                    </p>
+<!-- Three Data Paths -->
+<div class="space-y-3">
+<h3 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-3">Three Data Paths</h3>
+<div class="flex items-start">
+<div class="mt-1.5 mr-3 flex-shrink-0 text-primary-blue">
+<i class="fas fa-clock"></i>
+</div>
+<p class="text-gray-700 font-medium"><span class="font-bold text-accent-orange">Path 1:</span> Batch (Hourly) - Market snapshots</p>
+</div>
+<div class="flex items-start">
+<div class="mt-1.5 mr-3 flex-shrink-0 text-primary-green">
+<i class="fas fa-newspaper"></i>
+</div>
+<p class="text-gray-700 font-medium"><span class="font-bold text-accent-orange">Path 2:</span> Batch (6h) - News & sentiment</p>
+</div>
+<div class="flex items-start">
+<div class="mt-1.5 mr-3 flex-shrink-0 text-light-blue">
+<i class="fas fa-bolt"></i>
+</div>
+<p class="text-gray-700 font-medium"><span class="font-bold text-accent-orange">Path 3:</span> Streaming (Continuous) - Live trades</p>
+</div>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div class="stat-card bg-white p-4 rounded-xl border-l-thick border-primary-blue">
+<p class="text-sm text-gray-500 font-semibold mb-1">Cryptocurrencies</p>
+<p class="text-3xl font-bold text-dark-blue">10</p>
+<p class="text-xs text-primary-blue mt-1"><i class="fas fa-coins"></i> Active monitoring</p>
+</div>
+<div class="stat-card bg-white p-4 rounded-xl border-l-thick border-accent-orange">
+<p class="text-sm text-gray-500 font-semibold mb-1">Data Sources</p>
+<p class="text-3xl font-bold text-dark-blue">3</p>
+<p class="text-xs text-accent-orange mt-1"><i class="fas fa-database"></i> Multi-source ingest</p>
+</div>
+<div class="stat-card bg-white p-4 rounded-xl border-l-thick border-primary-green col-span-2">
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm text-gray-500 font-semibold mb-1">Operation Mode</p>
+<p class="text-xl font-bold text-dark-blue">24/7 Real-time Processing</p>
+</div>
+<div class="h-10 w-10 bg-green-10 rounded-full flex items-center justify-center text-primary-green">
+<i class="fas fa-sync-alt text-lg"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Key Features -->
+<div class="right-panel shadow-inner">
+<div class="flex-1 flex flex-col">
+<h3 class="text-base font-bold text-gray-700 mb-4">Key Capabilities</h3>
+<div class="grid grid-cols-2 gap-3 flex-1">
+<div class="bg-white p-4 rounded-lg border border-gray-100">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-primary-blue">
+<i class="fas fa-chart-line text-sm"></i>
+</div>
+<h4 class="font-bold text-gray-800 text-sm">Real-time Prices</h4>
+</div>
+<p class="text-xs text-gray-600">Live price updates every second</p>
+</div>
+<div class="bg-white p-4 rounded-lg border border-gray-100">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center text-primary-green">
+<i class="fas fa-brain text-sm"></i>
+</div>
+<h4 class="font-bold text-gray-800 text-sm">News Sentiment</h4>
+</div>
+<p class="text-xs text-gray-600">VADER analysis with crypto lexicon</p>
+</div>
+<div class="bg-white p-4 rounded-lg border border-gray-100">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-accent-orange">
+<i class="fas fa-exclamation-triangle text-sm"></i>
+</div>
+<h4 class="font-bold text-gray-800 text-sm">Anomaly Detection</h4>
+</div>
+<p class="text-xs text-gray-600">3-sigma volume spike alerts</p>
+</div>
+<div class="bg-white p-4 rounded-lg border border-gray-100">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-light-blue">
+<i class="fas fa-tags text-sm"></i>
+</div>
+<h4 class="font-bold text-gray-800 text-sm">Market Regimes</h4>
+</div>
+<p class="text-xs text-gray-600">Bull/Bear/Volatile classification</p>
+</div>
+</div>
+<!-- Latency Badge -->
+<div class="mt-4 bg-gradient-to-r from-blue-50 to-green-50 p-4 rounded-lg border border-blue-100">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-bold text-dark-blue mb-1">Data Freshness</p>
+<p class="text-xs text-gray-600">Streaming pipeline delivers insights in seconds</p>
+</div>
+<div class="text-right">
+<p class="text-3xl font-bold text-primary-green">&lt;1s</p>
+<p class="text-xs text-gray-500 font-semibold">Latency</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

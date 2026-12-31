@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Technical Highlights - CryptoPulse</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #fff;
+    overflow: hidden
+    }
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column
+    }
+.text-primary-blue {
+    color: #06C
+    }
+.text-light-blue {
+    color: #4A90E2
+    }
+.text-primary-green {
+    color: #00B894
+    }
+.text-accent-orange {
+    color: #FF8C42
+    }
+.text-dark-blue {
+    color: #036
+    }
+.bg-primary-blue {
+    background-color: #06C
+    }
+.bg-primary-green {
+    background-color: #00B894
+    }
+.bg-accent-orange {
+    background-color: #FF8C42
+    }
+.bg-light-blue {
+    background-color: #4A90E2
+    }
+.bg-dark-blue {
+    background-color: #036
+    }
+.bg-blue-50 {
+    background-color: #eff6ff
+    }
+.bg-green-50 {
+    background-color: #f0fdf4
+    }
+.bg-orange-50 {
+    background-color: #fff7ed
+    }
+.border-blue-100 {
+    border-color: #dbeafe
+    }
+.border-green-100 {
+    border-color: #dcfce7
+    }
+.border-orange-100 {
+    border-color: #ffedd5
+    }
+.case-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%
+    }
+.case-card:hover {
+    transform: translatey(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)
+    }
+.card-header {
+    padding: 24px 24px 16px 24px;
+    border-bottom: 1px solid #f8fafc
+    }
+.card-body {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column
+    }
+.metric-box {
+    background-color: white;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid transparent
+    }
+.theme-orange .card-header {
+    background-color: #fff7ed
+    }
+.theme-orange .icon-box {
+    color: #FF8C42;
+    background: white
+    }
+.theme-orange .metric-box {
+    background-color: #fff7ed;
+    border-color: #ffedd5
+    }
+.theme-orange .metric-val {
+    color: #FF8C42
+    }
+.theme-blue .card-header {
+    background-color: #eff6ff
+    }
+.theme-blue .icon-box {
+    color: #06C;
+    background: white
+    }
+.theme-blue .metric-box {
+    background-color: #eff6ff;
+    border-color: #dbeafe
+    }
+.theme-blue .metric-val {
+    color: #06C
+    }
+.theme-green .card-header {
+    background-color: #f0fdf4
+    }
+.theme-green .icon-box {
+    color: #00B894;
+    background: white
+    }
+.theme-green .metric-box {
+    background-color: #f0fdf4;
+    border-color: #dcfce7
+    }
+.theme-green .metric-val {
+    color: #00B894
+    }
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05)
+    }
+.tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase
+    }
+.tag-tech {
+    background-color: #f1f5f9;
+    color: #64748b
+    }
+.bg-grid-pattern {
+    background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.3
+    }</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="absolute inset-0 bg-grid-pattern z-0"></div>
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white to-transparent z-0"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-50 rounded-tr-full opacity-50 z-0"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-10 pb-6">
+<div class="flex items-center gap-4 mb-2">
+<div class="h-1 w-12 bg-primary-green"></div>
+<h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">Key Achievements</h2>
+</div>
+<h1 class="text-4xl font-extrabold text-dark-blue">
+                Technical <span class="text-primary-green">Highlights</span>
+</h1>
+<p class="text-lg text-gray-500 mt-2 max-w-2xl">
+                Core technical achievements demonstrating advanced data engineering capabilities.
+            </p>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 px-16 pb-12 flex-1">
+<div class="grid grid-cols-3 gap-8 h-full">
+<!-- Card 1: Real-time Streaming (Orange) -->
+<div class="case-card theme-orange group">
+<div class="card-header flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="icon-box">
+<i class="fas fa-bolt"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 text-lg">Real-time Streaming</h3>
+<p class="text-xs text-gray-500 font-semibold uppercase">Sub-second Latency</p>
+</div>
+</div>
+</div>
+<div class="card-body">
+<div class="mb-6">
+<h4 class="text-sm font-bold text-accent-orange mb-2 uppercase tracking-wide">Architecture</h4>
+<p class="text-sm text-gray-600 leading-relaxed">
+                                Binance WebSocket → Kafka → WindowBuffer → PostgreSQL pipeline processing <span class="font-semibold text-accent-orange">300 trades/second</span> with 1-minute OHLCV candle aggregation.
+                            </p>
+</div>
+<div class="mb-6">
+<h4 class="text-sm font-bold text-accent-orange mb-2 uppercase tracking-wide">Key Features</h4>
+<p class="text-sm text-gray-600 leading-relaxed mb-3">
+                                Idempotent upserts with <span class="font-semibold text-accent-orange">ON CONFLICT DO UPDATE</span> ensures data consistency. Dead letter queue for bad messages prevents system crashes.
+                            </p>
+<div class="flex gap-2">
+<span class="tag tag-tech">WebSocket</span>
+<span class="tag tag-tech">Kafka</span>
+</div>
+</div>
+<div class="mt-auto">
+<div class="grid grid-cols-2 gap-3">
+<div class="metric-box">
+<p class="metric-val text-2xl font-extrabold">&lt;1s</p>
+<p class="text-[10px] text-gray-500 font-bold uppercase">End-to-end Latency</p>
+</div>
+<div class="metric-box">
+<p class="metric-val text-2xl font-extrabold">300/s</p>
+<p class="text-[10px] text-gray-500 font-bold uppercase">Trade Throughput</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Sentiment Correlation (Blue) -->
+<div class="case-card theme-blue group">
+<div class="card-header flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="icon-box">
+<i class="fas fa-chart-line"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 text-lg">Sentiment Analysis</h3>
+<p class="text-xs text-gray-500 font-semibold uppercase">Price Correlation</p>
+</div>
+</div>
+</div>
+<div class="card-body">
+<div class="mb-6">
+<h4 class="text-sm font-bold text-primary-blue mb-2 uppercase tracking-wide">Methodology</h4>
+<p class="text-sm text-gray-600 leading-relaxed">
+                                Pearson correlation between sentiment scores and price changes over <span class="font-semibold text-primary-blue">7-day rolling windows</span> with lead/lag analysis at 6h, 12h, 24h intervals.
+                            </p>
+</div>
+<div class="mb-6">
+<h4 class="text-sm font-bold text-primary-blue mb-2 uppercase tracking-wide">Key Insight</h4>
+<p class="text-sm text-gray-600 leading-relaxed mb-3">
+                                Coins flagged as <span class="font-semibold text-primary-blue">"sentiment-driven"</span> when |correlation| > 0.6, identifying news-sensitive assets for trading strategies.
+                            </p>
+<div class="flex gap-2">
+<span class="tag tag-tech">VADER</span>
+<span class="tag tag-tech">Crypto Lexicon</span>
+</div>
+</div>
+<div class="mt-auto">
+<div class="grid grid-cols-2 gap-3">
+<div class="metric-box">
+<p class="metric-val text-2xl font-extrabold">>0.6</p>
+<p class="text-[10px] text-gray-500 font-bold uppercase">Correlation Threshold</p>
+</div>
+<div class="metric-box">
+<p class="metric-val text-2xl font-extrabold">50+</p>
+<p class="text-[10px] text-gray-500 font-bold uppercase">Crypto Words</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Medallion Architecture (Green) -->
+<div class="case-card theme-green group">
+<div class="card-header flex justify-between items-start">
+<div class="flex items-center gap-4">
+<div class="icon-box">
+<i class="fas fa-layer-group"></i>
+</div>
+<div>
+<h3 class="font-bold text-gray-800 text-lg">Medallion Architecture</h3>
+<p class="text-xs text-gray-500 font-semibold uppercase">Data Lakehouse</p>
+</div>
+</div>
+</div>
+<div class="card-body">
+<div class="mb-6">
+<h4 class="text-sm font-bold text-primary-green mb-2 uppercase tracking-wide">Three-Layer Approach</h4>
+<p class="text-sm text-gray-600 leading-relaxed">
+                                <span class="font-semibold text-primary-green">Bronze:</span> Raw JSON (immutable)<br/>
+                                <span class="font-semibold text-primary-green">Silver:</span> Cleaned Parquet (validated)<br/>
+                                <span class="font-semibold text-primary-green">Gold:</span> Business-ready aggregates
+                            </p>
+</div>
+<div class="mb-6">
+<h4 class="text-sm font-bold text-primary-green mb-2 uppercase tracking-wide">Benefits</h4>
+<p class="text-sm text-gray-600 leading-relaxed mb-3">
+                                Clear lineage, easy debugging, reprocessing support, and progressive data refinement ensure reliability and maintainability.
+                            </p>
+<div class="flex gap-2">
+<span class="tag tag-tech">MinIO</span>
+<span class="tag tag-tech">Parquet</span>
+</div>
+</div>
+<div class="mt-auto">
+<div class="grid grid-cols-2 gap-3">
+<div class="metric-box">
+<p class="metric-val text-2xl font-extrabold">3</p>
+<p class="text-[10px] text-gray-500 font-bold uppercase">Data Layers</p>
+</div>
+<div class="metric-box">
+<p class="metric-val text-2xl font-extrabold">~70%</p>
+<p class="text-[10px] text-gray-500 font-bold uppercase">Compression Ratio</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

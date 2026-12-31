@@ -101,7 +101,7 @@ def get_sentiment_data(coin_id: str | None = None, days: int = 7) -> pd.DataFram
         return query_df(
             """
             SELECT coin_id, window_start, avg_sentiment,
-                   article_count, reddit_count, dominant_source
+                   article_count, google_news_count, dominant_source
             FROM warehouse.fact_sentiment
             WHERE coin_id = %(coin_id)s
               AND window_start >= NOW() - %(days)s * INTERVAL '1 day'
@@ -112,7 +112,7 @@ def get_sentiment_data(coin_id: str | None = None, days: int = 7) -> pd.DataFram
     return query_df(
         """
         SELECT coin_id, window_start, avg_sentiment,
-               article_count, reddit_count, dominant_source
+               article_count, google_news_count, dominant_source
         FROM warehouse.fact_sentiment
         WHERE window_start >= NOW() - %(days)s * INTERVAL '1 day'
         ORDER BY window_start ASC

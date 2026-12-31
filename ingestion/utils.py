@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import functools
+import logging
 import os
 import random
 import time
@@ -21,6 +22,14 @@ import structlog
 # Structured Logging Configuration
 # =============================================================================
 
+_LOG_LEVELS = {
+    "DEBUG": logging.DEBUG,
+    "INFO": logging.INFO,
+    "WARNING": logging.WARNING,
+    "ERROR": logging.ERROR,
+    "CRITICAL": logging.CRITICAL,
+}
+
 
 def configure_logging(service_name: str = "cryptopulse") -> None:
     """
@@ -28,7 +37,13 @@ def configure_logging(service_name: str = "cryptopulse") -> None:
 
     Call once at service startup. All subsequent structlog.get_logger()
     calls will produce JSON logs with correlation IDs.
+
+    The log level can be set via the LOG_LEVEL environment variable
+    (DEBUG, INFO, WARNING, ERROR, CRITICAL). Defaults to DEBUG (0).
     """
+    log_level = _LOG_LEVELS.get(
+        os.environ.get("LOG_LEVEL", "DEBUG").upper(), logging.DEBUG
+    )
     structlog.configure(
         processors=[
             structlog.contextvars.merge_contextvars,
@@ -38,9 +53,7 @@ def configure_logging(service_name: str = "cryptopulse") -> None:
             structlog.processors.format_exc_info,
             structlog.processors.JSONRenderer(),
         ],
-        wrapper_class=structlog.make_filtering_bound_logger(
-            structlog.get_config().get("min_level", 0)
-        ),
+        wrapper_class=structlog.make_filtering_bound_logger(log_level),
         context_class=dict,
         logger_factory=structlog.PrintLoggerFactory(),
         cache_logger_on_first_use=True,

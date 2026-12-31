@@ -36,6 +36,9 @@ RUN touch /app/__init__.py
 # Health check endpoint (lightweight HTTP server on port 8001)
 EXPOSE 8001
 
+# Copy scripts
+COPY scripts/ /app/scripts/
+
 # Entry point: run both producer and processor
 COPY scripts/run_streaming.sh /app/run_streaming.sh
 RUN chmod +x /app/run_streaming.sh

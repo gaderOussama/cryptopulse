@@ -51,7 +51,7 @@ async def get_sentiment(
     rows = await p.fetch(
         """
         SELECT coin_id, window_start, avg_sentiment,
-               article_count, reddit_count, dominant_source
+               article_count, google_news_count, dominant_source
         FROM warehouse.fact_sentiment
         WHERE coin_id = $1
           AND window_start >= NOW() - ($2 || ' days')::interval

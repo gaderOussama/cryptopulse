@@ -1,17 +1,19 @@
 """
-SQLAlchemy 2.0 models and connection pool management for PostgreSQL.
+SQLAlchemy models and connection pool management for PostgreSQL.
 
 Uses declarative mapping with the 'warehouse' schema for analytical tables.
 Provides a connection pool factory with configurable pool size.
+Compatible with SQLAlchemy 1.4+ and 2.x.
 """
 
 from __future__ import annotations
 
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 
 from sqlalchemy import (
     Boolean,
+    Column,
     DateTime,
     Index,
     Integer,
@@ -19,13 +21,9 @@ from sqlalchemy import (
     String,
     Text,
     create_engine,
+    func,
 )
-from sqlalchemy.orm import (
-    DeclarativeBase,
-    Mapped,
-    mapped_column,
-    sessionmaker,
-)
+from sqlalchemy.orm import declarative_base, sessionmaker
 from sqlalchemy.pool import QueuePool
 
 
@@ -33,8 +31,7 @@ from sqlalchemy.pool import QueuePool
 # Base class
 # =============================================================================
 
-class Base(DeclarativeBase):
-    pass
+Base = declarative_base()
 
 
 # =============================================================================
@@ -45,16 +42,16 @@ class DimCoin(Base):
     __tablename__ = "dim_coins"
     __table_args__ = {"schema": "warehouse"}
 
-    coin_id: Mapped[str] = mapped_column(String(50), primary_key=True)
-    symbol: Mapped[str] = mapped_column(String(10), nullable=False)
-    name: Mapped[str] = mapped_column(String(100), nullable=False)
-    category: Mapped[str | None] = mapped_column(String(50), nullable=True)
-    market_cap_rank: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    updated_at: Mapped[datetime] = mapped_column(
+    coin_id = Column(String(50), primary_key=True)
+    symbol = Column(String(10), nullable=False)
+    name = Column(String(100), nullable=False)
+    category = Column(String(50), nullable=True)
+    market_cap_rank = Column(Integer, nullable=True)
+    updated_at = Column(
         DateTime(timezone=True),
         nullable=False,
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
     )
 
 
@@ -69,22 +66,16 @@ class FactMarketHourly(Base):
         {"schema": "warehouse"},
     )
 
-    coin_id: Mapped[str] = mapped_column(String(50), primary_key=True)
-    timestamp: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), primary_key=True
-    )
-    price_usd: Mapped[float] = mapped_column(Numeric(20, 8), nullable=False)
-    market_cap: Mapped[float | None] = mapped_column(Numeric(24, 2), nullable=True)
-    total_volume: Mapped[float | None] = mapped_column(Numeric(24, 2), nullable=True)
-    price_change_24h_pct: Mapped[float | None] = mapped_column(
-        Numeric(10, 4), nullable=True
-    )
-    ath_usd: Mapped[float | None] = mapped_column(Numeric(20, 8), nullable=True)
-    circulating_supply: Mapped[float | None] = mapped_column(
-        Numeric(24, 2), nullable=True
-    )
-    high_24h: Mapped[float | None] = mapped_column(Numeric(20, 8), nullable=True)
-    low_24h: Mapped[float | None] = mapped_column(Numeric(20, 8), nullable=True)
+    coin_id = Column(String(50), primary_key=True)
+    timestamp = Column(DateTime(timezone=True), primary_key=True)
+    price_usd = Column(Numeric(20, 8), nullable=False)
+    market_cap = Column(Numeric(24, 2), nullable=True)
+    total_volume = Column(Numeric(24, 2), nullable=True)
+    price_change_24h_pct = Column(Numeric(10, 4), nullable=True)
+    ath_usd = Column(Numeric(20, 8), nullable=True)
+    circulating_supply = Column(Numeric(24, 2), nullable=True)
+    high_24h = Column(Numeric(20, 8), nullable=True)
+    low_24h = Column(Numeric(20, 8), nullable=True)
 
 
 class FactTrades1Min(Base):
@@ -99,23 +90,21 @@ class FactTrades1Min(Base):
         Index(
             "idx_trades_1min_window_desc",
             "pair",
-            "window_start".replace("window_start", "window_start"),
+            "window_start",
         ),
         {"schema": "warehouse"},
     )
 
-    pair: Mapped[str] = mapped_column(String(20), primary_key=True)
-    window_start: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), primary_key=True
-    )
-    open_price: Mapped[float] = mapped_column(Numeric(20, 8), nullable=False)
-    high_price: Mapped[float] = mapped_column(Numeric(20, 8), nullable=False)
-    low_price: Mapped[float] = mapped_column(Numeric(20, 8), nullable=False)
-    close_price: Mapped[float] = mapped_column(Numeric(20, 8), nullable=False)
-    volume: Mapped[float] = mapped_column(Numeric(24, 8), nullable=False)
-    vwap: Mapped[float | None] = mapped_column(Numeric(20, 8), nullable=True)
-    trade_count: Mapped[int] = mapped_column(Integer, nullable=False)
-    is_partial: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    pair = Column(String(20), primary_key=True)
+    window_start = Column(DateTime(timezone=True), primary_key=True)
+    open_price = Column(Numeric(20, 8), nullable=False)
+    high_price = Column(Numeric(20, 8), nullable=False)
+    low_price = Column(Numeric(20, 8), nullable=False)
+    close_price = Column(Numeric(20, 8), nullable=False)
+    volume = Column(Numeric(24, 8), nullable=False)
+    vwap = Column(Numeric(20, 8), nullable=True)
+    trade_count = Column(Integer, nullable=False)
+    is_partial = Column(Boolean, nullable=False, default=False)
 
 
 class FactSentiment(Base):
@@ -125,14 +114,12 @@ class FactSentiment(Base):
         {"schema": "warehouse"},
     )
 
-    coin_id: Mapped[str] = mapped_column(String(50), primary_key=True)
-    window_start: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), primary_key=True
-    )
-    avg_sentiment: Mapped[float] = mapped_column(Numeric(6, 4), nullable=False)
-    article_count: Mapped[int] = mapped_column(Integer, nullable=False)
-    reddit_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
-    dominant_source: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    coin_id = Column(String(50), primary_key=True)
+    window_start = Column(DateTime(timezone=True), primary_key=True)
+    avg_sentiment = Column(Numeric(6, 4), nullable=False)
+    article_count = Column(Integer, nullable=False)
+    google_news_count = Column(Integer, nullable=False, default=0)
+    dominant_source = Column(String(100), nullable=True)
 
 
 class FactVolumeAnomaly(Base):
@@ -142,19 +129,15 @@ class FactVolumeAnomaly(Base):
         {"schema": "warehouse"},
     )
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    pair: Mapped[str] = mapped_column(String(20), nullable=False)
-    detected_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False
-    )
-    window_start: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False
-    )
-    volume: Mapped[float] = mapped_column(Numeric(24, 8), nullable=False)
-    mean_volume: Mapped[float] = mapped_column(Numeric(24, 8), nullable=False)
-    stddev_volume: Mapped[float] = mapped_column(Numeric(24, 8), nullable=False)
-    deviation_pct: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False)
-    nearest_news_event: Mapped[str | None] = mapped_column(Text, nullable=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    pair = Column(String(20), nullable=False)
+    detected_at = Column(DateTime(timezone=True), nullable=False)
+    window_start = Column(DateTime(timezone=True), nullable=False)
+    volume = Column(Numeric(24, 8), nullable=False)
+    mean_volume = Column(Numeric(24, 8), nullable=False)
+    stddev_volume = Column(Numeric(24, 8), nullable=False)
+    deviation_pct = Column(Numeric(10, 2), nullable=False)
+    nearest_news_event = Column(Text, nullable=True)
 
 
 # =============================================================================

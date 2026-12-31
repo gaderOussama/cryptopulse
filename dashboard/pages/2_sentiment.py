@@ -73,7 +73,7 @@ with col2:
     # Recent sentiment entries
     st.subheader("Recent Sentiment Scores")
     if not coin_sentiment.empty:
-        display_df = coin_sentiment[["window_start", "avg_sentiment", "article_count", "reddit_count"]].tail(10)
+        display_df = coin_sentiment[["window_start", "avg_sentiment", "article_count", "google_news_count"]].tail(10)
         st.dataframe(display_df, use_container_width=True, hide_index=True)
     else:
         st.info("No sentiment data for this coin")

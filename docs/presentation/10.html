@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Components - CryptoPulse</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #fff;
+    overflow: hidden
+    }
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column
+    }
+.text-primary-blue {
+    color: #06C
+    }
+.text-light-blue {
+    color: #4A90E2
+    }
+.text-primary-green {
+    color: #00B894
+    }
+.text-accent-orange {
+    color: #FF8C42
+    }
+.text-dark-blue {
+    color: #036
+    }
+.bg-primary-blue {
+    background-color: #06C
+    }
+.bg-primary-green {
+    background-color: #00B894
+    }
+.bg-accent-orange {
+    background-color: #FF8C42
+    }
+.bg-light-blue {
+    background-color: #4A90E2
+    }
+.bg-dark-blue {
+    background-color: #036
+    }
+.bg-blue-50 {
+    background-color: #eff6ff
+    }
+.bg-green-50 {
+    background-color: #f0fdf4
+    }
+.bg-orange-50 {
+    background-color: #fff7ed
+    }
+.bg-gray-50 {
+    background-color: #f8fafc
+    }
+.solution-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    height: 100%
+    }
+.solution-card:hover {
+    transform: translatey(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border-color: transparent
+    }
+.solution-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    transition: background-color 0.3s ease
+    }
+.border-blue::before {
+    background-color: #06C
+    }
+.border-light-blue::before {
+    background-color: #4A90E2
+    }
+.border-green::before {
+    background-color: #00B894
+    }
+.border-orange::before {
+    background-color: #FF8C42
+    }
+.border-dark::before {
+    background-color: #036
+    }
+.icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease
+    }
+.solution-card:hover .icon-wrapper {
+    transform: scale(1.1)
+    }
+.tag-pill {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    background-color: #f1f5f9;
+    color: #64748b;
+    white-space: nowrap
+    }
+.bg-dots {
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    opacity: 0.3
+    }</style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="absolute inset-0 bg-dots z-0"></div>
+<div class="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-50 rounded-bl-full opacity-40 z-0"></div>
+<div class="absolute bottom-0 left-0 w-1/4 h-1/3 bg-green-50 rounded-tr-full opacity-40 z-0"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-10 pb-6">
+<div class="flex items-center gap-4 mb-2">
+<div class="h-1 w-12 bg-primary-blue"></div>
+<h2 class="text-sm font-bold tracking-widest text-gray-400 uppercase">System Architecture</h2>
+</div>
+<h1 class="text-4xl font-extrabold text-dark-blue">
+                System <span class="text-primary-blue">Components</span>
+</h1>
+<p class="text-lg text-gray-500 mt-2 max-w-2xl">
+                Eight integrated components powering end-to-end data processing and delivery.
+            </p>
+</div>
+<!-- Main Grid Content -->
+<div class="relative z-10 px-16 pb-12 flex-1">
+<div class="grid grid-cols-4 grid-rows-2 gap-5 h-full">
+<!-- 1. Batch Ingestion -->
+<div class="solution-card border-blue group">
+<div class="icon-wrapper bg-blue-50 text-primary-blue group-hover:bg-primary-blue group-hover:text-white">
+<i class="fas fa-download"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Batch Ingestion</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        CoinGecko API (hourly), NewsAPI (6h), rate limiting & retry logic
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">API Client</span>
+<span class="tag-pill">Async</span>
+</div>
+</div>
+<!-- 2. Streaming Pipeline -->
+<div class="solution-card border-orange group">
+<div class="icon-wrapper bg-orange-50 text-accent-orange group-hover:bg-accent-orange group-hover:text-white">
+<i class="fas fa-stream"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Streaming Pipeline</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        Binance WebSocket → Kafka, WindowBuffer, 3-sigma anomaly detection
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">Real-time</span>
+<span class="tag-pill">OHLCV</span>
+</div>
+</div>
+<!-- 3. Data Lake -->
+<div class="solution-card border-light-blue group">
+<div class="icon-wrapper bg-blue-50 text-light-blue group-hover:bg-light-blue group-hover:text-white">
+<i class="fas fa-database"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Data Lake</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        MinIO bronze/silver/gold, Hive-style partitioning, Parquet format
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">Lakehouse</span>
+<span class="tag-pill">S3 API</span>
+</div>
+</div>
+<!-- 4. Transformation Layer -->
+<div class="solution-card border-green group">
+<div class="icon-wrapper bg-green-50 text-primary-green group-hover:bg-primary-green group-hover:text-white">
+<i class="fas fa-cogs"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Transformation Layer</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        dbt models: staging → intermediate → mart, incremental processing
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">dbt</span>
+<span class="tag-pill">SQL</span>
+</div>
+</div>
+<!-- 5. REST API -->
+<div class="solution-card border-dark group">
+<div class="icon-wrapper bg-gray-50 text-dark-blue group-hover:bg-dark-blue group-hover:text-white">
+<i class="fas fa-server"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">REST API</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        FastAPI endpoints for prices, sentiment, alerts, Swagger docs
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">FastAPI</span>
+<span class="tag-pill">Async</span>
+</div>
+</div>
+<!-- 6. Dashboard -->
+<div class="solution-card border-blue group">
+<div class="icon-wrapper bg-blue-50 text-primary-blue group-hover:bg-primary-blue group-hover:text-white">
+<i class="fas fa-chart-line"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Dashboard</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        Streamlit 4 pages: live market, sentiment, historical, pipeline health
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">Streamlit</span>
+<span class="tag-pill">Real-time</span>
+</div>
+</div>
+<!-- 7. Monitoring -->
+<div class="solution-card border-green group">
+<div class="icon-wrapper bg-green-50 text-primary-green group-hover:bg-primary-green group-hover:text-white">
+<i class="fas fa-chart-bar"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Monitoring</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        Grafana dashboards, Prometheus metrics, health checks
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">Grafana</span>
+<span class="tag-pill">Prometheus</span>
+</div>
+</div>
+<!-- 8. Testing & Quality -->
+<div class="solution-card border-orange group">
+<div class="icon-wrapper bg-orange-50 text-accent-orange group-hover:bg-accent-orange group-hover:text-white">
+<i class="fas fa-vial"></i>
+</div>
+<h3 class="text-lg font-bold text-gray-800 mb-2">Testing & Quality</h3>
+<p class="text-xs text-gray-500 mb-4 flex-1">
+                        pytest unit/integration tests, dbt tests for data validation
+                    </p>
+<div class="flex gap-2 flex-wrap">
+<span class="tag-pill">pytest</span>
+<span class="tag-pill">dbt Tests</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

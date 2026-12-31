@@ -46,7 +46,7 @@ init: ## Initialize PostgreSQL schema + MinIO buckets
 	docker compose run --rm init-minio
 
 seed: ## Seed historical data (7 days backfill)
-	docker compose exec streaming python scripts/seed_historical_data.py
+	docker compose exec streaming env PYTHONPATH=/app python scripts/seed_historical_data.py
 
 # --- Testing ---
 

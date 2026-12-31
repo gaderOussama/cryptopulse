@@ -9,9 +9,9 @@ SELECT
     window_start,
     avg_sentiment,
     article_count,
-    reddit_count,
+    google_news_count,
     dominant_source,
-    (article_count + reddit_count) AS total_source_count
+    (article_count + google_news_count) AS total_source_count
 FROM {{ source('warehouse', 'fact_sentiment') }}
 WHERE
     avg_sentiment BETWEEN -1 AND 1

@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS warehouse.fact_sentiment (
     window_start    TIMESTAMPTZ     NOT NULL,
     avg_sentiment   NUMERIC(6,4)    NOT NULL,
     article_count   INTEGER         NOT NULL,
-    reddit_count    INTEGER         NOT NULL DEFAULT 0,
+    google_news_count INTEGER       NOT NULL DEFAULT 0,
     dominant_source VARCHAR(100),
     PRIMARY KEY (coin_id, window_start)
 );
